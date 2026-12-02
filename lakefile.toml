@@ -1,6 +1,6 @@
 name = "ElectricProofs"
 version = "0.1.0"
-defaultTargets = ["Coil13"]
+defaultTargets = ["Coil13", "Hypercubes", "GroupResults"]
 
 [leanOptions]
 autoImplicit = false
@@ -15,3 +15,18 @@ rev = "5e932f97dd25535344f80f9dd8da3aab83df0fe6"
 name = "Coil13"
 srcDir = "DiscreteMathematics/Coils"
 roots = ["SnakeCore", "Coil13"]
+
+[[lean_lib]]
+name = "Hypercubes"
+srcDir = "DiscreteMathematics/Hypercubes"
+roots = ["Snake14", "Snakepits"]
+
+[[lean_lib]]
+name = "GroupResults"
+srcDir = "GroupTheory"
+roots = ["ACNaturality", "StablePowers"]
+
+[[require]]
+name = "ACStatement"
+git = "https://github.com/magicone2571/ac-tail-bound-lean-.git"
+rev = "2b153febfafe400f6d931c5e33686af0473154ff"

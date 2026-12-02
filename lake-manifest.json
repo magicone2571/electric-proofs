@@ -109,6 +109,18 @@
       "inputRev": "v4.29.0",
       "inherited": true,
       "configFile": "lakefile.toml"
+    },
+    {
+      "url": "https://github.com/magicone2571/ac-tail-bound-lean-.git",
+      "type": "git",
+      "subDir": null,
+      "scope": "",
+      "rev": "2b153febfafe400f6d931c5e33686af0473154ff",
+      "name": "ACStatement",
+      "manifestFile": "lake-manifest.json",
+      "inputRev": "2b153febfafe400f6d931c5e33686af0473154ff",
+      "inherited": false,
+      "configFile": "lakefile.toml"
     }
   ],
   "name": "ElectricProofs",

@@ -11,16 +11,32 @@ The 13-dimensional hypercube contains an induced cycle of length 2,932. The cons
 - [Vertex list and bit flips](DiscreteMathematics/Coils/coil-13.json) gives the same cycle in JSON. The first vertex appears again at the end to mark the closing edge.
 - [Build record](DiscreteMathematics/Coils/coil-13-check.txt) gives the checked file hashes and axioms.
 
+## A 5,862-edge snake in the 14-cube
+
+[Snake14.lean](DiscreteMathematics/Hypercubes/Snake14.lean) checks the 5,863 vertices of a path in which only consecutive vertices are neighbors. Jon and Argon extended William Toner’s 5,850-edge snake. [Research note](https://electricmath.dev/research/discrete-mathematics/snake-in-fourteen-dimensions/) · [Vertex list](https://electricmath.dev/assets/records/q14-snake.json) · [Toner’s starting construction](https://github.com/williamtoner/SnakeBox)
+
+## Snakepits in dimensions 8 and 9
+
+[Snakepits.lean](DiscreteMathematics/Hypercubes/Snakepits.lean) proves that the list has 176 entries. For each entry it proves the existence of an induced forest with the specified number of paths and edges. Jon and Argon’s constructions improve on 40 entries in dimension 8 and 136 in dimension 9 in the October table by Orland, Fagan and colleagues. [Research note](https://electricmath.dev/research/discrete-mathematics/snakepit-bounds/) · [All 176 constructions](https://electricmath.dev/assets/records/snakepit-bounds.json) · [Reference table](https://github.com/Math-AI-Caltech/Snake-in-the-Box/blob/46c765399353a588ea50444a5d6610f53102b1c2/Snakepits/master_table.csv)
+
+## Andrews–Curtis moves
+
+- [StablePowers.lean](GroupTheory/StablePowers.lean) proves that if a balanced presentation starts with exponent determinant ±1, no relator reached by stable moves can be a proper power. The determinant argument extends Jon’s fixed-rank proof in the pinned SAIR project. [Research note](https://electricmath.dev/research/group-theory/proper-powers/) · [Earlier proof](https://github.com/magicone2571/ac-tail-bound-lean-/tree/2b153febfafe400f6d931c5e33686af0473154ff)
+- [ACNaturality.lean](GroupTheory/ACNaturality.lean) proves that applying an endomorphism to each relator carries a sequence of ordinary moves to a sequence between the substituted endpoints. The source uses SAIR’s definition of a move, with arbitrary words allowed as conjugators. [Research note](https://electricmath.dev/research/group-theory/move-invariants/)
+
 ## Build and check
 
-With [Elan](https://lean-lang.org/install/) installed, run these commands from the root of the checkout. The project pins Lean 4.29.1 and the mathlib revision in `lake-manifest.json`.
+Install Elan, then run the commands below from the project root. The manifest pins Lean 4.29.1, mathlib, and the public project that supplies SAIR’s move definitions. [Elan instructions](https://lean-lang.org/install/)
 
 ```sh
-lake exe cache get Mathlib.Data.List.Nodup Mathlib.Data.Nat.Bitwise
+lake exe cache get Mathlib.Data.List.Nodup Mathlib.Data.Nat.Bitwise Mathlib.GroupTheory.PresentedGroup Mathlib.Data.Fin.Tuple.Basic Mathlib.LinearAlgebra.Matrix.Determinant.Basic Mathlib.GroupTheory.FreeGroup.Basic
 lake build
 lake env leanchecker SnakeCore
 lake env leanchecker Coil13
-printf 'import Coil13\n#print axioms Coil13.SIB02_q13_coil_2932\n' | lake env lean --stdin
+lake env leanchecker Snake14
+lake env leanchecker Snakepits
+lake env leanchecker ACNaturality
+lake env leanchecker StablePowers
 ```
 
-The last command reports `propext` and `Quot.sound`.
+[Build record and theorem names](CHECKS.md)
