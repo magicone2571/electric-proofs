@@ -1,0 +1,32 @@
+The 2,932-edge coil in the 13-cube
+Rebuild of the two Lean files supplied with this note, 2 December 2026
+
+Theorem: Coil13.SIB02_q13_coil_2932
+Statement: IsCoilInQn 13 co13_2932_verts ∧ co13_2932_verts.length = 2932
+
+Lean 4.29.1, mathlib revision 5e932f97dd25535344f80f9dd8da3aab83df0fe6
+Strict compilation of SnakeCore.lean and Coil13.lean: both passed
+Independent kernel recheck of both compiled modules: both passed
+#print axioms Coil13.SIB02_q13_coil_2932: [propext, Quot.sound]
+
+The JSON lists the starting vertex again after the final edge. Dropping
+that repeated entry gives exactly the 2,932 vertices encoded in the Lean
+file's 25 chunks, in order. A separate check reconstructed every bit flip
+in the JSON. All vertices are distinct and lie in the 13-cube. Flipping
+each bit of each vertex finds exactly its two cyclic neighbors in the list.
+
+SHA-256
+981b78a59c0bc6b10107cee85bdf47fd0f1eeadd195a9a4eb2f3166fc7d9bb5d  Coil13.lean
+ee454f453501dbeee2233a22e90f60cde18563f7392185aa322c50a19bb28532  SnakeCore.lean
+e45a9f068014608253aa65c02dd8e0489d190a620726a08cdd5ba9c22a2d9c70  coil-13.json
+
+To reproduce, put both source files at the root of a Lake project with
+the toolchain and built mathlib revision above. From that directory, run
+
+  lake env sh
+  export LEAN_PATH="$PWD:$LEAN_PATH"
+  lean -DautoImplicit=false -DwarningAsError=true -o SnakeCore.olean SnakeCore.lean
+  lean -DautoImplicit=false -DwarningAsError=true -o Coil13.olean Coil13.lean
+  leanchecker SnakeCore
+  leanchecker Coil13
+  printf 'import Coil13\n#print axioms Coil13.SIB02_q13_coil_2932\n' | lean --stdin
