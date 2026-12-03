@@ -24,19 +24,27 @@ The 13-dimensional hypercube contains an induced cycle of length 2,932. The cons
 - [StablePowers.lean](GroupTheory/StablePowers.lean) proves that if a balanced presentation starts with exponent determinant ±1, no relator reached by stable moves can be a proper power. The determinant argument extends Jon’s fixed-rank proof in the pinned SAIR project. [Research note](https://electricmath.dev/research/group-theory/proper-powers/) · [Earlier proof](https://github.com/magicone2571/ac-tail-bound-lean-/tree/2b153febfafe400f6d931c5e33686af0473154ff)
 - [ACNaturality.lean](GroupTheory/ACNaturality.lean) proves that applying an endomorphism to each relator carries a sequence of ordinary moves to a sequence between the substituted endpoints. The source uses SAIR’s definition of a move, with arbitrary words allowed as conjugators. [Research note](https://electricmath.dev/research/group-theory/move-invariants/)
 
+## Families, distances and primitivity
+
+The nineteen proof files in this release cover the selected group-theory notes, including the uniform Miller–Schupp theorem, exact plain distances, bounds on stable moves and rank-two primitive words. Each note links to its theorem by name. The two-T paper uses the formal results on traces and conjugacy together with a written surface argument. [Research notes](https://electricmath.dev/research/) · [Two-T paper (PDF)](https://electricmath.dev/evidence/ak-two-t-paper.pdf) · [Theorem names, sources and checks](CHECKS.md#andrews-curtis-families-and-the-two-t-paper)
+
 ## Build and check
 
 Install Elan, then run the commands below from the project root. The manifest pins Lean 4.29.1, mathlib, and the public project that supplies SAIR’s move definitions. [Elan instructions](https://lean-lang.org/install/)
 
 ```sh
-lake exe cache get Mathlib.Data.List.Nodup Mathlib.Data.Nat.Bitwise Mathlib.GroupTheory.PresentedGroup Mathlib.Data.Fin.Tuple.Basic Mathlib.LinearAlgebra.Matrix.Determinant.Basic Mathlib.GroupTheory.FreeGroup.Basic
+lake exe cache get Mathlib.Data.List.Nodup Mathlib.Data.Nat.Bitwise Mathlib.GroupTheory.PresentedGroup Mathlib.Data.Fin.Tuple.Basic Mathlib.LinearAlgebra.Matrix.Determinant.Basic Mathlib.GroupTheory.FreeGroup.Basic \
+  Mathlib.GroupTheory.FreeGroup.CyclicallyReduced Mathlib.Data.Nat.Fib.Basic Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup \
+  Mathlib.LinearAlgebra.Matrix.Trace Mathlib.Tactic.Group Mathlib.Tactic.IntervalCases Mathlib.Tactic.Linarith
 lake build
 lake env leanchecker SnakeCore
 lake env leanchecker Coil13
 lake env leanchecker Snake14
 lake env leanchecker Snakepits
-lake env leanchecker ACNaturality
-lake env leanchecker StablePowers
+for file in GroupTheory/*.lean; do
+  module=$(basename "$file" .lean)
+  lake env leanchecker "$module" || exit 1
+done
 ```
 
 [Build record and theorem names](CHECKS.md)

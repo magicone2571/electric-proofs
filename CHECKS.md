@@ -25,3 +25,63 @@ The public JSON for the 14-cube snake contains 5,863 distinct vertices in path o
 The normal-closure result used in the accompanying group-theory note comes from the project’s public SAIR dependency at `2b153febfafe400f6d931c5e33686af0473154ff`. Its group module also passed compilation and kernel replay.
 
 [Build instructions](README.md#build-and-check) · [Earlier coil build record](DiscreteMathematics/Coils/coil-13-check.txt)
+
+## Andrews-Curtis families and the two-T paper
+
+Lean 4.29.1 built all nineteen files below with warnings treated as errors. Each file passed standalone kernel replay. The table lists the public source, its SHA-256 digest and the statement or statements checked for the accompanying notes.
+
+| Source | Result | SHA-256 |
+| --- | --- | --- |
+| [AKQuadraticCore](GroupTheory/AKQuadraticCore.lean) | Trace calculations for the two-T bound | `f0ab11e07508b6997541f0c69f6bbca1eb5cc09fd3fbd109010fce4e6fd2d4b6` |
+| [RelativeQuadratic](GroupTheory/RelativeQuadratic.lean) | Nielsen’s primitive conjugacy theorem and the conditional trace obstruction | `179fce62c1de2a39b33cb02c5e23458bfc214d2b6e5979254036075cdef67899` |
+| [MillerSchupp](GroupTheory/MillerSchupp.lean) | The uniform Miller–Schupp family | `1437dffcc57208703d6d923b0b5c4b86914f3dac38b644c9755fe0743467faa0` |
+| [ShearDistance](GroupTheory/ShearDistance.lean) | Exact distance of a shear | `a953c767e21d830ac4428644e62f439f80d5403bc700073d5aca3b0a1fa3e74d` |
+| [FibonacciBound](GroupTheory/FibonacciBound.lean) | Multiplication counts on plain and signed stable paths | `9f95b3f5ae23af089a903fb42cd526fcc7666d465fcf652b224c48052011b810` |
+| [UniversalRewrites](GroupTheory/UniversalRewrites.lean) | 627 strictly shorter identities on all starting pairs | `7b257c59d71fe2e78dd95aa566ecc0be00215bb7b8fb40150933a00d8da352e7` |
+| [PrimitiveShort](GroupTheory/PrimitiveShort.lean) | Primitivity of short words with coprime exponent sums | `038b3567b8d25f0a1bdacedb473422d226fc3ca9990265f5238a96715807c5fe` |
+| [TwoEvent](GroupTheory/TwoEvent.lean) | The finite two-multiplication criterion for a fixed donor | `0053160f06b862596f4e1faac2f4709031d1047ad0009667373a6732944201a9` |
+| [CommutatorBound](GroupTheory/CommutatorBound.lean) | Commutator obstruction beyond the relative matrix distance | `021180881b3478450e987fcc74411b5f85591aba90b6aef90198a9c227bcd60c` |
+| [TraceGuard](GroupTheory/TraceGuard.lean) | Guarded trace invariance and its signed-move translation | `0630a08c26265d09a7a7e56e2ef21effaf63045f138f03a155dd902818a680d3` |
+| [MoveLaws](GroupTheory/MoveLaws.lean) | Two identities on arbitrary relator pairs | `50d83293dcdb6cdd896926006ee3b83a277e37e26817be664c21fa4056b3806a` |
+| [QuotientBound](GroupTheory/QuotientBound.lean) | Lower bounds from a homomorphic image | `16f71a73daec9f5ea166b9a95b405b8b2ead2b37149a552832aab552a5c97958` |
+| [MS5Conjugations](GroupTheory/MS5Conjugations.lean) | Three conjugations are necessary for MS(5) | `e46cecccec2dfacd6867fc37232f5c709782bbe35ee87bc086de2af8d3896bad` |
+| [TwoFamilies](GroupTheory/TwoFamilies.lean) | Two more infinite families of ordinary reductions | `5e86d3408ae14186d8669e5c3522ea985b042b82463c4a929d4d912732d6d6f8` |
+| [CommonBasis](GroupTheory/CommonBasis.lean) | A change of basis for the CF04 family | `652272c0136c85e8f48ee79df324a4da70ab1136f445221f5b550bd4a579170e` |
+| [LinearDistance](GroupTheory/LinearDistance.lean) | Exact plain distance m + 3 | `f60572de55bc47951b06d7b5808adf7ea46afccf5c5c1ae3edae73ff3190a9fb` |
+| [OneHelper](GroupTheory/OneHelper.lean) | A rank-three construction of length 2m + 3q + r + 9 | `8b2100333292a1cc60aa45bbfec88c1fb4439b3d8e13d146c8496bc6c0ba224f` |
+| [NoHelper](GroupTheory/NoHelper.lean) | Distance without adding a generator | `7feea4fefeabadf93743bb6336fd5519d875bbda8d4333bbd9156c3fa9059095` |
+| [RankBalance](GroupTheory/RankBalance.lean) | Counting additions and deletions | `d97acbae9ff1ded3fa4957a4c6fc2c36bf11e52ac27e240900d1d211ec18ee9a` |
+
+The paper’s written two-T argument has AI review for 3 ≤ n ≤ 30. Its surface-tightening conclusion is an explicit hypothesis in the formal trace obstruction. The 22-move MS(5) bound comes from a finite computation. The corresponding Lean file proves the separate three-conjugation bound. [Full paper](https://electricmath.dev/evidence/ak-two-t-paper.pdf) · [MS(5) search counts](https://electricmath.dev/evidence/ms5-lower-bound.json)
+
+### Exported statements and axioms
+
+```text
+'AKQuadraticCore.qSeq_ne_trace_Tn_3_to_30' depends on axioms: [propext, Quot.sound]
+'RelativeQuadratic.primitive_conj_of_expSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeQuadratic.no_Tn_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MillerSchupp.reachable_MS_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShearDistance.T7_exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibonacciBound.T2_fibonacci_plain_route' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibonacciBound.fibonacci_for_signed_tape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalRewrites.U1_all_627_universal_identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimitiveShort.primitive_of_length_le_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoEvent.two_event_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoEvent.e2B_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CommutatorBound.A7_relative_tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceGuard.kernel_path_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceGuard.guarded_tape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MoveLaws.five_to_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MoveLaws.donor_conjugation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuotientBound.FL13_homomorphic_lower_bound' depends on axioms: [propext, Quot.sound]
+'MS5Conjugations.ms41_ms5_to_standard_ge_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoFamilies.reachable_GMS_BS_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoFamilies.reachable_MS_Direct_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CommonBasis.FL10_cf04_common_basis' depends on axioms: [propext, Quot.sound]
+'CommonBasis.FL10_cf04_basis_generates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearDistance.R4_exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneHelper.S1_reused_helper_tail_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoHelper.T4_S5_noStab_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoHelper.T4_S5_noStab_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankBalance.S6_rank2_to_empty' depends on axioms: [propext, Quot.sound]
+```
