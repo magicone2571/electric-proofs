@@ -52,7 +52,7 @@ Lean 4.29.1 built all nineteen files below with warnings treated as errors. Each
 | [NoHelper](GroupTheory/NoHelper.lean) | Distance without adding a generator | `7feea4fefeabadf93743bb6336fd5519d875bbda8d4333bbd9156c3fa9059095` |
 | [RankBalance](GroupTheory/RankBalance.lean) | Counting additions and deletions | `d97acbae9ff1ded3fa4957a4c6fc2c36bf11e52ac27e240900d1d211ec18ee9a` |
 
-The paper’s written two-T argument has AI review for 3 ≤ n ≤ 30. Its surface-tightening conclusion is an explicit hypothesis in the formal trace obstruction. The 22-move MS(5) bound comes from a finite computation. The corresponding Lean file proves the separate three-conjugation bound. [Full paper](https://electricmath.dev/evidence/ak-two-t-paper.pdf) · [MS(5) search counts](https://electricmath.dev/evidence/ms5-lower-bound.json)
+The original paper covered 3 ≤ n ≤ 30. Its accompanying trace lemma took the surface conclusion as a hypothesis. The AK family proofs below discharge that hypothesis for the full bound. The 22-move MS(5) bound comes from a finite computation. The corresponding Lean file proves the separate three-conjugation bound. [Full paper](https://electricmath.dev/evidence/ak-two-t-paper.pdf) · [MS(5) search counts](https://electricmath.dev/evidence/ms5-lower-bound.json)
 
 ### Exported statements and axioms
 
@@ -89,3 +89,19 @@ The paper’s written two-T argument has AI review for 3 ≤ n ≤ 30. Its surfa
 ## Conjugation, multiplication and normal-closure certificates
 
 The six new modules listed in the README compiled with the pinned Lean 4.29.1 toolchain on December 3, 2026. Each compiled module passed a separate kernel replay with `lake env leanchecker`. The named distance, lattice, multiplication-count, protected-relator and certificate-soundness results use only standard Lean axioms. The sixty concrete certificates are named by their two relator words. Uppercase letters denote inverses.
+
+
+## AK family proofs
+
+The signed theorem, `TheoremQUnconditional.theoremQ_signed`, derives conjugacy in the braid group directly from the free-group equation. The family-wide path theorem is `AKnTwoTAllN.akn_ac_path_first_primitive_all_n`. Its conclusion includes the two possible forms when the first primitive row has exactly three T factors.
+
+In `AKnThreeTAnalysis`, the generator identities hold for n ≥ 1. The two `pareto_optimality` theorems give their minimal factor counts for n ≥ 2. The two `three_T_factor_separation` theorems and `three_T_k0_zero_excludes_generators` concern generator targets for n ≥ 3. Projection of the identities to a quotient preserves them.
+
+From the root of this checkout with its pinned toolchain:
+
+```sh
+lake build AKnThreeTAnalysis
+for module in AKOneT TheoremQUnconditional TheoremBAllN AKnTwoTAllN AKnThreeTAnalysis; do
+  lake env leanchecker "$module" || exit 1
+done
+```

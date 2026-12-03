@@ -28,18 +28,30 @@ The 13-dimensional hypercube contains an induced cycle of length 2,932. The cons
 
 ## Families, distances and primitivity
 
-The group-theory files cover the selected group-theory notes, including the uniform Miller–Schupp theorem, exact plain distances, bounds on stable moves and rank-two primitive words. Each note links to its theorem by name. The two-T paper uses the formal results on traces and conjugacy together with a written surface argument. [Research notes](https://electricmath.dev/research/) · [Two-T paper (PDF)](https://electricmath.dev/evidence/ak-two-t-paper.pdf) · [Theorem names, sources and checks](CHECKS.md#andrews-curtis-families-and-the-two-t-paper)
+The group-theory files cover the selected group-theory notes, including the uniform Miller–Schupp theorem, exact plain distances, bounds on stable moves and rank-two primitive words. Each note links to its theorem by name. [Research notes](https://electricmath.dev/research/) · [Two-T paper (PDF)](https://electricmath.dev/evidence/ak-two-t-paper.pdf) · [Theorem names, sources and checks](CHECKS.md#andrews-curtis-families-and-the-two-t-paper)
 
 The December 3 additions include [60 trivial-group certificates](GroupTheory/TrivialGroupCertificates.lean), the [exact distance between conjugate words](GroupTheory/ConjugationDistance.lean), [Miller–Schupp multiplication counts](GroupTheory/MillerSchuppMultiplications.lean), and the [Miller–Schupp boundary identity](GroupTheory/MillerSchuppBoundary.lean). The [protected-relator proof](GroupTheory/ProtectedDoublingRelator.lean) for the presentation with y⁻³xy³ = x² uses the [truncated algebra over the field of five elements](GroupTheory/TruncatedAlgebra.lean).
 
 [HelperPowerBounds.lean](GroupTheory/HelperPowerBounds.lean) checks how the cost of erasing a power grows with its exponent and the number of available helpers. The recurrence bound is one part of the Miller–Schupp distance project.
+
+## The two-T bound and three-T identities
+
+For every Akbulut–Kirby presentation AK(n) with n ≥ 3, the first primitive row on a plain path carries at least three occurrences of the power relator in its derivation. The proof uses the signed relative quadratic theorem, the restrictions on zero through two factors, and a count along the allowed moves.
+
+Three occurrences also suffice in free-group identities for x and y. Whether a legal path can reach a first primitive row with that count is open.
+
+- [Signed relative quadratic equation](GroupTheory/TheoremQUnconditional.lean)
+- [Restrictions on zero, one and two factors](GroupTheory/TheoremBAllN.lean)
+- [First primitive row on an Andrews–Curtis path](GroupTheory/AKnTwoTAllN.lean)
+- [Three-T certificates and restrictions on the shared word](GroupTheory/AKnThreeTAnalysis.lean)
+- [How to reproduce the AK checks](CHECKS.md#ak-family-proofs)
 
 ## Build and check
 
 Install Elan, then run the commands below from the project root. The manifest pins Lean 4.29.1, mathlib, and the public project that supplies SAIR’s move definitions. [Elan instructions](https://lean-lang.org/install/)
 
 ```sh
-lake exe cache get Mathlib.Data.List.Nodup Mathlib.Data.Nat.Bitwise Mathlib.GroupTheory.PresentedGroup Mathlib.Data.Fin.Tuple.Basic Mathlib.LinearAlgebra.Matrix.Determinant.Basic Mathlib.GroupTheory.FreeGroup.Basic \
+lake exe cache get Mathlib.Data.Fintype.Pigeonhole Mathlib.Data.List.Nodup Mathlib.Data.Nat.Bitwise Mathlib.GroupTheory.PresentedGroup Mathlib.Data.Fin.Tuple.Basic Mathlib.LinearAlgebra.Matrix.Determinant.Basic Mathlib.GroupTheory.FreeGroup.Basic \
   Mathlib.GroupTheory.FreeGroup.CyclicallyReduced Mathlib.Data.Nat.Fib.Basic Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup \
   Mathlib.LinearAlgebra.Matrix.Trace Mathlib.Tactic.Group Mathlib.Tactic.IntervalCases Mathlib.Tactic.Linarith
 lake build
