@@ -28,7 +28,9 @@ The 13-dimensional hypercube contains an induced cycle of length 2,932. The cons
 
 ## Families, distances and primitivity
 
-The nineteen proof files in this release cover the selected group-theory notes, including the uniform Miller–Schupp theorem, exact plain distances, bounds on stable moves and rank-two primitive words. Each note links to its theorem by name. The two-T paper uses the formal results on traces and conjugacy together with a written surface argument. [Research notes](https://electricmath.dev/research/) · [Two-T paper (PDF)](https://electricmath.dev/evidence/ak-two-t-paper.pdf) · [Theorem names, sources and checks](CHECKS.md#andrews-curtis-families-and-the-two-t-paper)
+The group-theory files cover the selected group-theory notes, including the uniform Miller–Schupp theorem, exact plain distances, bounds on stable moves and rank-two primitive words. Each note links to its theorem by name. The two-T paper uses the formal results on traces and conjugacy together with a written surface argument. [Research notes](https://electricmath.dev/research/) · [Two-T paper (PDF)](https://electricmath.dev/evidence/ak-two-t-paper.pdf) · [Theorem names, sources and checks](CHECKS.md#andrews-curtis-families-and-the-two-t-paper)
+
+The December 3 additions include [60 trivial-group certificates](GroupTheory/TrivialGroupCertificates.lean), the [exact distance between conjugate words](GroupTheory/ConjugationDistance.lean), [Miller–Schupp multiplication counts](GroupTheory/MillerSchuppMultiplications.lean), and the [Miller–Schupp boundary identity](GroupTheory/MillerSchuppBoundary.lean). The [protected-relator proof](GroupTheory/ProtectedDoublingRelator.lean) for the presentation with y⁻³xy³ = x² uses the [truncated algebra over the field of five elements](GroupTheory/TruncatedAlgebra.lean).
 
 ## Build and check
 

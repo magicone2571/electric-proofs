@@ -85,3 +85,7 @@ The paper’s written two-T argument has AI review for 3 ≤ n ≤ 30. Its surfa
 'NoHelper.T4_S5_noStab_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RankBalance.S6_rank2_to_empty' depends on axioms: [propext, Quot.sound]
 ```
+
+## Conjugation, multiplication and normal-closure certificates
+
+The six new modules listed in the README compiled with the pinned Lean 4.29.1 toolchain on December 3, 2026. Each compiled module passed a separate kernel replay with `lake env leanchecker`. The named distance, lattice, multiplication-count, protected-relator and certificate-soundness results use only standard Lean axioms. The sixty concrete certificates are named by their two relator words. Uppercase letters denote inverses.
