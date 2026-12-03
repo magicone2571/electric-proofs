@@ -45,6 +45,7 @@ Three occurrences also suffice in free-group identities for x and y. At that cou
 - [First primitive row on an Andrews–Curtis path](GroupTheory/AKnTwoTAllN.lean)
 - [Three-T certificates and restrictions on the shared word](GroupTheory/AKnThreeTAnalysis.lean)
 - [The free-product obstruction, multiplication bounds and AK(3) sign restrictions](GroupTheory/AKnThreeTDualObstruction.lean)
+- [Paper source (LaTeX)](Papers/AKMultiplicationBounds.tex)
 - [How to reproduce the AK checks](CHECKS.md#ak-family-proofs)
 
 ## Build and check

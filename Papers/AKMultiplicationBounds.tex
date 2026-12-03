@@ -1,0 +1,282 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,longtable,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
+\emergencystretch=3em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\PSL}{\mathrm{PSL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Aut}{\mathrm{Aut}}
+
+\title{Multiplication bounds and three power-relator factors in the Akbulut--Kirby family}
+\author{Magic}
+\date{3 December 2026}
+\hypersetup{pdftitle={Multiplication bounds and three power-relator factors in the Akbulut-Kirby family},pdfauthor={Magic}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A plain Andrews--Curtis path from $AK(n)$, $n\ge3$, requires at least four multiplication moves to reach its first primitive row and at least five to reach the standard pair. At the first primitive row, at least three copies of the power relator occur in its derivation. At exactly three copies, the path must reuse a one-copy word that already contains a braid-relator factor. We prove this last restriction for all conjugating words by passing to the free product of the cyclic groups of orders $n$ and $n+1$. For $AK(3)$, one braid factor in the shared word imposes further parity and sign conditions. Whether $AK(3)$ has a plain or stable reduction remains open.
+\end{abstract}
+
+\paragraph{Notation.} Write $X=x^{-1}$ and $Y=y^{-1}$. The original rows of $AK(n)$ are the braid relator $r_1=YXYxyx$ and the power relator $r_2=x^n Y^{n+1}$. A primitive word belongs to a free basis. In an expression for a row, $R$-count and $T$-count count conjugates of $r_1^{\pm1}$ and $r_2^{\pm1}$, respectively. A multiplication move replaces one row by its product with the other, with the allowed order and sign. Reusing a word can copy several factors in a single move.
+
+% ============================================================================
+\section{The signed relative quadratic equation}
+\label{sec:thmq}
+% ============================================================================
+
+Work in the rank-two free group $F = F(P, b)$ with braid relator $R = P^2 b P^{-1} b$, braid quotient $\pi : F \to G := F / \langle\langle R \rangle\rangle \cong B_3$, and $\SL_2(\Z)$ representation $\rho : F \to \SL_2(\Z)$ defined by
+\[
+  \rho(P) = \begin{pmatrix} 0 & 1 \\ -1 & 1 \end{pmatrix}, \qquad
+  \rho(b) = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}, \qquad
+  \rho(R) = I_2, \qquad \mathrm{tr}\,\rho(T_n) = n^2 + n + 2 \quad \bigl(T_n = (P b)^n b^{n+1}\bigr).
+\]
+
+\begin{theorem}[Pants Normal Form on Reduced Lists]
+\label{thm:pants}
+Let $S_0 \ne []$ be a non-empty cyclically reduced word in $F$, and suppose $W = (A S A^{-1})(B S B^{-1})$ ($S \sim_F S_0$) is not a square in $F$, with $W_0$ a cyclically reduced conjugate of $W$. By iteratively peeling cancelling atom pairs across the four cyclic junctions (induction on $|A_{\mathrm{coat}}| + |B_{\mathrm{coat}}| + 2|S_0|$), $W_0$ has a cyclic rotation literally equal as a reduced list to one of two Wicks forms:
+\begin{enumerate}
+  \item \textbf{Form~I (Disjoint loops with bridge $h$):} $W_{\mathrm{rot}} = S_1 \mathbin{++} h \mathbin{++} S_2 \mathbin{++} h^{-1}$, where $S_1, S_2$ are cyclic rotations of $S_0$.
+  \item \textbf{Form~II (Overlapping two-squares Wicks form):} $W_{\mathrm{rot}} = X_0 \mathbin{++} X_0 \mathbin{++} H^{-1} \mathbin{++} Y_0 \mathbin{++} Y_0 \mathbin{++} H$ with $X_0 \ne []$, $Y_0 \ne []$, where $S_0$ is a cyclic rotation of $X_0 \mathbin{++} H^{-1} \mathbin{++} Y_0 \mathbin{++} H$.
+\end{enumerate}
+\end{theorem}
+
+\begin{lemma}[Length-$4$ Capped Classification]
+\label{lem:len4}
+In $F(P, b)$, let $c_{\mathrm{I}} = b P^2 b$, $c_{\mathrm{II}} = P^{-1} b^{-1} P b^{-1}$, and $c_{\mathrm{III}} = b^{-1} P b^{-1} P^{-1}$. For every $u, v \in F$ and $\eta \in \{\pm 1\}$:
+\begin{enumerate}
+  \item If $u^2 v^2 \sim_F (P^2 b^2)^{\eta}$, applying Theorem~\ref{thm:pants} at $|W_0| = 4$ (where $2|X_0| + 2|Y_0| + 2|H| = 4$ forces $|X_0| = |Y_0| = 1$ and $H = []$, while Form~I violates evenness of matching exponents) proves $u v \sim_F (P b)^{\eta}$. Since $(P^2 b)(P b)(P^2 b)^{-1} = R b^{-1}$, $\pi(u v) \sim_G \pi(b)^{-\eta}$.
+  \item Transporting via the explicit automorphisms $\alpha_{\mathrm{II}} : (P, b) \mapsto (P b^{-1} P^{-1}, P b)$ and $\alpha_{\mathrm{III}} : (P, b) \mapsto (b^{-1}, b P)$ (both preserving $\pi(b)^{-1}$ up to conjugacy in $G$) proves that $u^2 v^2 \sim_F c_{\mathrm{I}}^{\eta},\, c_{\mathrm{II}}^{\eta},\, c_{\mathrm{III}}^{\eta}$ implies $\pi(u v) \sim_G \pi(b)^{-\eta}, \pi(b)^{\eta}, \pi(b)^{\eta}$ respectively.
+\end{enumerate}
+\end{lemma}
+
+\begin{theorem}[Combinatorial \texttt{Theorem Q}]
+\label{thm:thmq}
+Let $\varepsilon, \delta \in \{\pm 1\}$ and $A, B, C, S \in F(P, b)$ satisfy
+\[
+  R^{\varepsilon} = (C P^{\delta} C^{-1})(A S A^{-1})(B S B^{-1}).
+\]
+Then $\pi(S)$ is conjugate in $G = F / \langle\langle R \rangle\rangle$ to $\pi(b)^{\delta}$. Consequently, for every integer $n \ge 1$, no element $S \in F$ with $\pi(S) \sim_G \pi(T_n)^{\pm 1}$ satisfies this equation.
+\end{theorem}
+\begin{proof}
+First, $W := (A S A^{-1})(B S B^{-1}) = (C P^{-\delta} C^{-1}) R^{\varepsilon}$ cannot be a square $u^2$ in $F$, because $\mathrm{tr}\,\rho((C P^{-\delta} C^{-1}) R^{\varepsilon}) = 1$ whereas $\mathrm{tr}\,\rho(u^2) = t^2 - 2 \ne 1$ for all $t \in \Z$ (\texttt{no\_\allowbreak{}square}), and $S \ne 1$ since $R^{\varepsilon}$ and $P^{-\delta}$ have distinct abelianizations $(\pm 1, \pm 2) \ne (\mp 1, 0)$. Conjugating and cyclically reducing $(C P^{-\delta} C^{-1}) R^{\varepsilon}$ expresses $W_0$ up to cyclic rotation as
+\[
+  W_{\mathrm{rhs}} = [P^{-\delta}] \mathbin{++} D \mathbin{++} R_{\mathrm{rot}}(\varepsilon, r_i) \mathbin{++} D^{-1},
+\]
+where $R_{\mathrm{rot}}(\varepsilon, r_i)$ is a length-$5$ cyclic rotation of $R^{\varepsilon}$ ($3$ occurrences of $P^{\pm 1}$ and $2$ of $b^{\pm 1}$, so $[P^{-\delta}]$ plus $R_{\mathrm{rot}}$ contains $4$ occurrences of $P^{\pm 1}$ and $2$ of $b^{\pm 1}$). By Theorem~\ref{thm:pants}, a cyclic shift links $W_{\mathrm{rhs}}$ to $W_{\mathrm{lhs}}$ in Form~I or Form~II, inducing a fixed-point-free involution $\mu$ on $\{0, \dots, L-1\}$ pairing equal generators (with opposite signs in Form~I and identical signs on $X_0, Y_0$ in Form~II), while $D$ and $D^{-1}$ define a partial involution $\tau$ on interior seam indices.
+
+Iterating $\mu$ followed by $\tau$ starting from index~$0$ ($[P^{-\delta}]$) cannot revisit any index or bounce back to~$0$, hence terminates at a unique distinct $P^{\pm 1}$-index $p_*$ inside $R_{\mathrm{rot}}(\varepsilon, r_i)$ (\texttt{exists\_\allowbreak{}partner\_\allowbreak{}in\_\allowbreak{}B}). Notice Form~I is immediately excluded: in Form~I, $\mu$ flips signs at every step while $\tau$ also flips signs, so the alternating $(\mu, \tau)$ walk preserves atom signs and pairs every remaining boundary index of $R_{\mathrm{rot}}$ in opposite-sign pairs, contradicting $e_b = \pm 2 \ne 0$ (which forces the two $b^{\pm 1}$ atoms of $R_{\mathrm{rot}}$ to share the same sign). Thus only Form~II occurs. Assigning the unique capped word $c_* \in \{c_{\mathrm{I}}^{\pm 1}, c_{\mathrm{II}}^{\pm 1}, c_{\mathrm{III}}^{\pm 1}\}$ from the $50$-case table (\texttt{capped\_\allowbreak{}R5\_\allowbreak{}exists}) to positions along the $(\mu, \tau)$-orbit of~$0$ (and keeping original atoms outside that orbit) defines a position map $\varphi : \{0, \dots, L-1\} \to F$ (\texttt{exists\_\allowbreak{}capped\_\allowbreak{}phi}) that maps $R_{\mathrm{rot}}$ to $1$, cancels $D$ against $D^{-1}$, maps index~$0$ to $c_*$, preserves $\pi(\varphi(i)) = \pi(\text{atom}_i)$ in $G$, and preserves $\mu$'s two-squares structure $U^2 V^2 = c_*$. Lemma~\ref{lem:len4} yields $\pi(S) \sim_G \pi(U V) \sim_G \pi(b)^{\delta}$, and $\mathrm{tr}\,\rho(T_n) = n^2 + n + 2 \ge 4 > 2 = \mathrm{tr}\,\rho(b^{\pm 1})$ finishes.
+\end{proof}
+
+% ============================================================================
+\section{Zero, one and two power factors}
+\label{sec:thmb}
+% ============================================================================
+
+Map $\pi_{2,3} : F(x, y) \to C_2 * C_3 = \langle a \mid a^2 = 1 \rangle * \langle c \mid c^3 = 1 \rangle$ by $x \mapsto c^2 a$ and $y \mapsto a c^2$. Then $\pi_{2,3}(r_1) = 1$ and $\tau_n := \pi_{2,3}(r_2) = (c^2 a)^n (c a)^{n+1}$, while $\tau_n^{-1} = a \cdot (c^2 a)^{n+1} (c a)^n \cdot a^{-1}$. Thus \emph{both} signs $\tau_n^{\pm 1}$ are $C_2 * C_3$-conjugates of positive block words $\mathrm{wordB}(E_0)$ with $E_0 \in \{2^n 1^{n+1},\, 2^{n+1} 1^n\}$.
+
+\begin{theorem}[Bridge Trichotomy \& Two-$T$ $C_2 * C_3$ Spectrum]
+\label{thm:thmb}
+Let $n \ge 3$ and let $w \in F(x, y)$ be primitive with $w = \mathrm{evalColored}_n(E)$.
+\begin{enumerate}
+  \item \textbf{\texttt{Theorem B0} \& \texttt{B1}:} $T\text{-count}(E) \notin \{0, 1\}$ (for $T\text{-count} = 1$, holds for all $n \ge 2$).
+  \item \textbf{\texttt{Theorem B2}:} If $T\text{-count}(E) = 2$, write $\pi_{2,3}(w) \sim \mathrm{wordB}(E_U) \cdot g \cdot \mathrm{wordB}(E_V) \cdot g^{-1}$ in $C_2 * C_3$. Absorbing $1$-syllable cyclic rotations reduces $g$ to $M \in \{[], [a]\}$ or $|g_{\mathrm{mid}}| \ge 1$:
+  \begin{itemize}
+    \item If $M = []$ or $|g_{\mathrm{mid}}| \ge 1$, cyclic reduction leaves necklace length $\ge 4n + 2$ with at least one cyclic run of length $\ge 3$.
+    \item If $M = [a]$, $\mathrm{wordB}(E_U) \cdot \mathrm{wordB}(\overline{E_V})^{-1}$ strips via \texttt{stripBoth\_\allowbreak{}exists} to a common prefix $C$ of rotated $E_U$ and $\overline{E_V}$. For opposite signs, either $|C| = 2n + 1$ ($W = 1$) or $|C| \le n$ (necklace length $\ge 2n + 2 \ge 8 > 2 = |\mathrm{neck}(\pi_{2,3}(x Y))|$). For equal signs, either $|C| = 2n$ ($W \sim c^{\pm 1}$, $A = -1$), or $|C| \le n - 1$ (necklace length $\ge 2n + 4$ and at least one cyclic run of length $\ge 3$, proved for all $n \ge 5$ by \texttt{amid\_\allowbreak{}ge5\_\allowbreak{}has\_\allowbreak{}triple} and for $n \in \{3, 4\}$ by finite kernel check).
+  \end{itemize}
+  Comparing against the closed-form primitive witness $w_k = (x Y)^{k+1} Y (x Y)^k Y$ (necklace length $2$ at $k = 0$ and zero cyclic runs of length~$3$ for all $k \ge 1$) rules out every odd $A \ne -1$, proving $tSigns(E) = [\sigma, \sigma]$ and $w \sim_{F_2} (x y)^{\mp 1}$.
+\end{enumerate}
+\end{theorem}
+
+% ============================================================================
+\section{The first primitive row}
+\label{sec:route}
+% ============================================================================
+
+Using the universal commutator-push identity $(d S d^{-1})(a R a^{-1}) = ((d S d^{-1} a) R (d S d^{-1} a)^{-1})(d S d^{-1})$, every colored expression along an AC derivation prior to Step~\texttt{D} normalizes to an exact left-$R$ / right-$S_0$ product over the single frozen Step-\texttt{A} word $S_0$ ($T\text{-count} = 1$).
+
+\begin{theorem}[Unconditional All-$n$ Two-$T$ Route Theorem \& Three-$T$ Factorization]
+\label{thm:route}
+For every $n \ge 3$ and every starting pair $r_0$ of conjugates of $r_1^{\pm 1}$ and $r_2^{\pm 1}$ (in either order), along any sequence of inversions, free-group conjugations, left or right multiplications by the other row or its inverse, and row swaps (and hence along any \texttt{AC.Step} path) reaching a presentation with a primitive row:
+\begin{enumerate}
+  \item The \textbf{first} primitive row $w$ reached along the route satisfies $T\text{-count}(E_w) \ge 3$, and the prefix reaching $w$ executes at least $3$ multiplication steps (upgraded to $\ge 4$ in Theorem~\ref{thm:floors} below).
+  \item Whenever $T\text{-count}(E_w) = 3$, there exists a single shared word $S_0 = \mathrm{evalColored}_n(E_{S_0})$ with $T\text{-count}(E_{S_0}) = 1$ ($\pi_{B_3}(S_0) \sim \pi_{B_3}(r_2)^{\pm 1}$) such that $w$ belongs either to \texttt{Type13}$(S_0)$ ($1$ $r_1^{\pm 1}$-conjugate times $3$ $S_0^{\pm 1}$-conjugates) or to \texttt{Type23}$(S_0)$ ($2$ $r_1^{\pm 1}$-conjugates times $3$ $S_0^{\pm 1}$-conjugates).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Explicit All-$n$ Two-$T$ Non-First Free-Group Counterexample]
+\label{thm:counterex}
+For \textbf{every} integer $n \ge 0$, let $\Delta = x y x$ and
+\[
+  E_{\mathrm{mid}}(n) = \Biggl(\prod_{k=0}^{n-1} (y^k \Delta) r_1 (y^k \Delta)^{-1}\Biggr) \cdot y^n \Biggl(\prod_{k=0}^{n} (X^k \Delta) r_1 (X^k \Delta)^{-1}\Biggr) Y^n.
+\]
+Then $E_{2T}(n) := X^n \bigl(r_2 \cdot E_{\mathrm{mid}}(n)^{-1} \cdot \Delta r_2 \Delta^{-1}\bigr) x^n$ is an explicit colored expression in $F(x, y)$ with $T\text{-count} = 2$ and $R\text{-count} = 2n + 1$ whose exact free-group value is the primitive word $Y X$. Thus the ``first primitive reached along an AC route'' qualification in Theorem~\ref{thm:route} cannot be dropped for any $n$.
+\end{theorem}
+
+% ============================================================================
+\section{Three-factor identities for the generators}
+\label{sec:threet}
+% ============================================================================
+
+Write $T_{(n)} = X^n r_2 x^n = Y^{n+1} x^n$. We obtain closed-form free-group certificates for \emph{both} generators across all $n \ge 1$:
+
+\begin{theorem}[All-$n$ Pareto-Optimal Three-$T$ Certificates for $y$ and $x$]
+\label{thm:certyx}
+For every integer $n \ge 1$, the colored expressions
+\begin{align*}
+  \mathrm{certY}(n) &:= \Biggl(\prod_{k=n-1}^{1} Y^k r_1 y^k\Biggr) \cdot (Y X Y x) T_{(n)}^{-1} (X y x y) \cdot (Y X Y x y) T_{(n)} (Y X y x y) \cdot r_1 \cdot T_{(n)}^{-1}, \\
+  \mathrm{certX}(n) &:= \Delta \bigl(\mathrm{certY}(n) \cdot r_1\bigr) \Delta^{-1} \qquad (\Delta = x y x)
+\end{align*}
+evaluate \textbf{identically in the free group $F(x, y)$} to $y$ and $x$, respectively, with
+\[\begin{aligned}
+(T\text{-count},R\text{-count})(\mathrm{certY}(n)) &= (3,n),\\
+(T\text{-count},R\text{-count})(\mathrm{certX}(n)) &= (3,n+1).
+\end{aligned}\]
+At $n=3$ the expressions have six factors for $y$ and seven for $x$. For $n\ge2$, any expression for a conjugate of either generator or its inverse uses at least three power factors. At exactly three power factors, the minimum braid counts are $n$ for $y^{\pm1}$ and $n+1$ for $x^{\pm1}$.
+\end{theorem}
+\begin{proof}
+By induction on $j = n - 2$, $\prod_{k=j+1}^{1} Y^k r_1 y^k = Y^{j+2} X Y x^{j+1} y x y$ (\texttt{evalColored\_\allowbreak{}rPrefixY\_\allowbreak{}succ}), while the $4$-factor tail evaluates to $Y X Y X^{n-1} y x y^{n+1}$ (\texttt{evalColored\_\allowbreak{}threeTTail\_\allowbreak{}succ}); multiplying cancels $(y x y)(Y X Y)$, $(x^{n-1})(X^{n-1})$, $Y y$, $X x$, and $Y^n y^{n+1} = y$. Then $\Delta (y r_1) \Delta^{-1} = (x y x) y (Y X Y x y x)(X Y X) = x$ (\texttt{delta\_\allowbreak{}conj\_\allowbreak{}gy\_\allowbreak{}mul\_\allowbreak{}relAK}). For optimality ($n \ge 2$): $T\text{-count} \notin \{0, 1\}$ by \texttt{theoremB0}/\texttt{B1}, and $T\text{-count} \equiv tSignedSum \equiv -(e_x + e_y) \equiv 1 \pmod 2$ excludes $T\text{-count} = 2$. At $T\text{-count} = 3$, $|tSignedSum| \in \{1, 3\}$; for $y^{\pm 1}$ ($e_x = 0, e_y = \pm 1$), $tSignedSum = \mp 1$ forces $rSignedSum = \pm n$, so $R\text{-count} \ge |rSignedSum| = n$; for $x^{\pm 1}$ ($e_x = \pm 1, e_y = 0$), $tSignedSum = \mp 1$ forces $rSignedSum = \pm(n + 1)$, so $R\text{-count} \ge n + 1$.
+\end{proof}
+
+\begin{corollary}[Impossibility of Pure $B_3$-Quotient Obstructions at $N_T = 3$]
+Because $x$ and $y$ already lie in the $3$-$T$ normal closure in $F(x, y)$ for every $n \ge 1$, no quotient of $B_3 = F(x, y) / \langle\langle r_1 \rangle\rangle$ ($C_2 * C_3$, $\SL_2(\Z)$, Burau, or finite braid quotients) can rule out $N_T = 3$ for $x$ or $y$ without constraining the route's $r_1$-history.
+\end{corollary}
+
+When we \emph{do} impose the AC route-tree factorization of Theorem~\ref{thm:route}(2), the three copies of $S_0$ impose the following bounds on its expansion:
+
+\begin{theorem}[Braid factors in a shared-word expansion]
+\label{thm:separation}
+Let $n \ge 3$, let $S_0 = \mathrm{evalColored}_n(E_{S_0})$ have $T\text{-count}(E_{S_0}) = 1$ and $k_0 := R\text{-count}(E_{S_0})$, and let $w \in \texttt{Type13}(S_0) \cup \texttt{Type23}(S_0)$ be any $T$-count-$3$ route-tree word:
+\begin{enumerate}
+  \item If $w \sim_{F_2} y^{\pm 1}$, then $k_0 \ge n - 1$ in \texttt{Type13} and $k_0 \ge n - 2$ in \texttt{Type23}; hence the canonical route-tree colored expression $E_w$ satisfies
+  \[
+    R\text{-count}(E_w) \ge 3n - 4 > n = R\text{-count}(\mathrm{certY}(n)) \qquad (\forall n \ge 3).
+  \]
+  \item If $w \sim_{F_2} x^{\pm 1}$, then $k_0 \ge n$ in \texttt{Type13} and $k_0 \ge n - 1$ in \texttt{Type23}; hence
+  \[
+    R\text{-count}(E_w) \ge 3n - 1 > n + 1 = R\text{-count}(\mathrm{certX}(n)) \qquad (\forall n \ge 3).
+  \]
+  \item At $k_0 = 0$ ($S_0 = r_2$, zero pre-Step-\texttt{A} $r_1$-multiplications), \textbf{no} $N_T = 3$ AC route can reach a conjugate of $x^{\pm 1}$ or $y^{\pm 1}$ for any $n \ge 3$, and $(r_w, |t_w|) = (0, 3)$ is never primitive (\texttt{k0\_\allowbreak{}zero\_\allowbreak{}r0\_\allowbreak{}t3\_\allowbreak{}never\_\allowbreak{}primitive}).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Write $r_0 = rSignedSum(E_{S_0})$ ($|r_0| \le k_0$) and $\sigma_0 = tSignedSum(E_{S_0}) \in \{\pm 1\}$, and let $s = \varepsilon_1 + \varepsilon_2 + \varepsilon_3 \in \{\pm 1, \pm 3\}$ be the signed sum of the three $S_0$-factors in $w$. Then $e_x(w) + e_y(w) = -s \sigma_0$ and
+\[
+  e_x(w) + n\bigl(e_x(w) + e_y(w)\bigr) = r_{\mathrm{outer}} + s r_0,
+\]
+where $|r_{\mathrm{outer}}| = 1$ in \texttt{Type13} and $|r_{\mathrm{outer}}| \in \{0, 2\}$ in \texttt{Type23}. Whenever $|e_x(w) + e_y(w)| = 1$ (including $x^{\pm 1}$ and $y^{\pm 1}$), $|s| = 1$, so two of the three $S_0$-copies cancel in abelianization and $|e_x(w) + n(e_x(w) + e_y(w))| \le |r_{\mathrm{outer}}| + |r_0| \le |r_{\mathrm{outer}}| + k_0$ (\texttt{type13\_\allowbreak{}abelian\_\allowbreak{}bound}, \texttt{type23\_\allowbreak{}abelian\_\allowbreak{}bound}). Substituting $(e_x, e_y) = (0, \pm 1)$ gives $n \le |r_{\mathrm{outer}}| + k_0$, and substituting $(\pm 1, 0)$ gives $n + 1 \le |r_{\mathrm{outer}}| + k_0$. Since $R\text{-count}(E_w) = 3 k_0 + 1$ (\texttt{Type13}) or $3 k_0 + 2$ (\texttt{Type23}), both inequalities follow immediately.
+\end{proof}
+
+% ============================================================================
+\section{The zero-braid-factor obstruction}
+\label{sec:dual}
+% ============================================================================
+
+Theorem~\ref{thm:separation}(3) excluded $x^{\pm 1}$, $y^{\pm 1}$, and $(r_w, |t_w|) = (0, 3)$ at $k_0 = 0$, leaving nine coprime abelian candidate pairs $(e_x, e_y)$ (up to global sign) with $e_x + e_y \in \{\pm 1, \pm 3\}$ and $|e_x + n(e_x + e_y)| \le 2$:
+\begin{itemize}
+  \item \textbf{Four same-sign pairs ($|s| = 3$, $r \in \{-2, -1, +1, +2\}$):} $(3n + r,\, -(3n + 3 + r))$, e.g.\ $(7, -10), (8, -11), (10, -13), (11, -14)$ at $n = 3$.
+  \item \textbf{Five mixed-sign pairs ($|s| = 1$, $r \in \{-2, -1, 0, +1, +2\}$):} $(n + r,\, -(n + 1 + r))$, e.g.\ $(1, -2), (2, -3), (3, -4), (4, -5), (5, -6)$ at $n = 3$.
+\end{itemize}
+
+\begin{remark}[Two maps into the same free product]
+Write $C_2*C_3=\langle a,c\mid a^2=c^3=1\rangle$. The earlier check of cyclic rotations with short conjugating words used $x\mapsto c^2a$, $y\mapsto ac^2$, which kills $r_1$. It found no same-sign target in 26,880 tested triples for $3\le n\le6$. The short-bridge computations below instead use $x\mapsto a$, $y\mapsto c$. These give different images even for $r_1$. At $n=3$, the latter map gave 476 matches to same-sign target classes in the Type13 scan and 4,568 in the Type23 scan with bridges of length at most three. Using the braid projection with the same short-bridge cap gave zero matches to those targets for both forms at $n=3$. The all-$n$ argument uses a third map, the canonical projection to $C_n*C_{n+1}$. It kills $r_2$ and every conjugate of $r_2^{\pm1}$.
+\end{remark}
+
+\subsection{Normal forms in the dual quotient}
+
+In \texttt{AKnZnQuotient}, we realize $\Z_n * \Z_{n+1}$ without external quotient axioms via van der Waerden's action on reduced alternating syllable lists \texttt{WordZn} with $X$-exponents in $\{1, \dots, n-1\}$ and $Y$-exponents in $\{1, \dots, n\}$, defining the homomorphism $\rho_{\Z_n} : F(x, y) \to \mathrm{Perm}(\texttt{WordZn})$ into the subgroup generated by left multiplication by syllables, $H_{\Z_n}(n)$ where $\mathrm{evalWordZn}(g) = g([])$ is injective (\texttt{evalWordZn\_\allowbreak{}mul\_\allowbreak{}HZn}) and $H_{\Z_n}$-conjugacy preserves cyclic reduction up to list rotation (\texttt{isRotEqv\_\allowbreak{}cycRedZn\_\allowbreak{}conj\_\allowbreak{}HZn}).
+
+\begin{definition}[Good vs.\ Bad Syllables in $\Z_n * \Z_{n+1}$]
+For $n \ge 3$, a syllable $s \in \texttt{SylZn}$ is \textbf{good} if either $s = (\texttt{false}, 1)$ ($x^{+1} \bmod n$) or $s \in \{(\texttt{true}, n-1),\, (\texttt{true}, n)\}$ ($Y^2$ or $Y^1 \bmod (n+1)$); otherwise $s$ is \textbf{bad} ($\texttt{isBadSyl}\; n\; s = \texttt{true}$).
+\end{definition}
+
+\begin{lemma}[Christoffel Good-Syllable Invariant]
+\label{lem:goodpos}
+For every $n \ge 3$, explicit free-group primitive witnesses \texttt{wSlope1}$(n + r)$ ($r \in \{-2,-1,0,1,2\}$), \texttt{wSameMod1}$(n - 1)$, \texttt{wSameMod2}$(n - 1)$, \texttt{wSameMod1}$(n)$, and \texttt{wSameMod2}$(n)$ cover all nine $k_0 = 0$ coprime abelian pairs. Every such witness decomposes into syllables $x Y$ and $x Y^2$, hence maps in $\Z_n * \Z_{n+1}$ to a \textbf{non-empty} cyclically reduced word with \textbf{zero bad syllables} ($\texttt{hasBadSyl}\; n = \texttt{false}$). By Nielsen's theorem (\texttt{primitive\_\allowbreak{}conj\_\allowbreak{}of\_\allowbreak{}expSum}), every primitive $w \in F(x, y)$ with one of the nine $k_0 = 0$ abelianizations (up to sign) has $\mathrm{cycRedZn}_n(\rho_{\Z_n}(w^{\pm 1}))$ non-empty and free of bad syllables.
+\end{lemma}
+
+\subsection{Induction on the conjugating word}
+
+Under $\rho_{\Z_n}$ ($n \ge 3$), the braid relator $r_1 = Y X Y x y x$ maps to length-$6$ reduced syllable list
+\[
+  \rho_{\Z_n}(r_1) = \bigl[(\texttt{true}, n),\, (\texttt{false}, n-1),\, (\texttt{true}, n),\, (\texttt{false}, 1),\, (\texttt{true}, 1),\, (\texttt{false}, 1)\bigr],
+\]
+containing bad syllables $(\texttt{false}, n-1)$ ($n-1 \ge 2 > 1$) and $(\texttt{true}, 1)$ ($1 \notin \{n-1, n\}$), while $\rho_{\Z_n}(r_1^{-1})$ contains $(\texttt{false}, n-1)$ twice, $(\texttt{true}, 1)$ twice, and $(\texttt{false}, 1)$ once.
+
+\begin{theorem}[Unconditional One-$R$ \& Two-$R$ Bridge Obstruction in $\Z_n * \Z_{n+1}$]
+\label{thm:znbridge}
+Let $n \ge 3$.
+\begin{enumerate}
+  \item For every $\varepsilon \in \{\pm 1\}$, $\mathrm{cycRedZn}_n(\rho_{\Z_n}(r_1^{\varepsilon}))$ has length~$6$ and $\texttt{hasBadSyl}\; n = \texttt{true}$.
+  \item For every $\varepsilon_1, \varepsilon_2 \in \{\pm 1\}$ and \textbf{every} $g \in H_{\Z_n}(n)$ of arbitrary syllable length, the cyclically reduced normal form of $\rho_{\Z_n}(r_1^{\varepsilon_1}) \cdot g \cdot \rho_{\Z_n}(r_1^{\varepsilon_2}) \cdot g^{-1}$ in $\Z_n * \Z_{n+1}$ is either empty ($= 1$) or satisfies $\texttt{hasBadSyl}\; n = \texttt{true}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+In \texttt{two\_\allowbreak{}R\_\allowbreak{}zn\_\allowbreak{}core}, structural induction on $|G| = |\mathrm{evalWordZn}(g)|$ absorbs any boundary syllable of $G$ matching the adjacent cyclic boundary of $P$ or $Q$ into a cyclic rotation among the $12$ length-$6$ cyclic shifts of $\rho_{\Z_n}(r_1^{\pm 1})$ (\texttt{rotRZn}), reducing to non-absorbing bridges $G$:
+\begin{itemize}
+  \item \textbf{Long bridges ($|G| \ge 2$):} Writing $P = [p_0, \dots, p_5]$ and $Q = [q_0, \dots, q_5]$ with non-absorbing $G = [g_0, \dots, g_{m-1}]$, at the four seams $(p_5, g_0)$, $(g_{m-1}, q_0)$, $(q_5, g_{m-1}^{-1})$, and $(g_0^{-1}, p_0)$ either opposite-type concatenation occurs with zero cancellation or same-type modular addition merges at most one syllable on each side without vanishing (had $p_5 + g_0 \equiv 0$, $G$ would absorb into $P$!). Thus the $4$-syllable interiors $[p_1, p_2, p_3, p_4]$ and $[q_1, q_2, q_3, q_4]$ survive \emph{verbatim} inside $\mathrm{cycRedZn}_n(P G Q G^{-1})$. Every length-$6$ cyclic shift of $\rho_{\Z_n}(r_1^{\pm 1})$ contains at least one bad syllable inside indices $\{1, 2, 3, 4\}$ (\texttt{rotRZn\_\allowbreak{}props}), forcing $\texttt{hasBadSyl}\; n = \texttt{true}$.
+  \item \textbf{Short bridges ($|G| \in \{0, 1\}$):} Here $P G Q G^{-1}$ has length $12$ or $14$ before reduction. For $n \in \{3, 4, 5\}$, the zero-import module \texttt{AKnZnFiniteChecks} verifies all finite $(P, Q, G)$ combinations in the Lean kernel (\texttt{checkShortFast\_\allowbreak{}3/4/5}). For $n \ge 6$, $1$, $2$, $n-2$, $n-1$, and $n$ are pairwise separated across $\{1, \dots, n\}$, so symbolic case analysis over the $144$ $(P, Q)$ rotation pairs proves directly that either $Q = P^{-1}$ at $G = []$ (giving $[]$) or an uncancelled bad syllable persists after modular reduction and cyclic wrap-around.
+\end{itemize}
+\end{proof}
+
+\begin{theorem}[Complete Unconditional $k_0 = 0$ Three-$T$ Impossibility Theorem]
+\label{thm:k0impossible}
+For \textbf{every} integer $n \ge 3$ and every word $S_0 = \mathrm{evalColored}_n(E_{S_0})$ with $T\text{-count}(E_{S_0}) = 1$ and $R\text{-count}(E_{S_0}) = 0$ (in particular $S_0 = r_2$ or any conjugate of $r_2^{\pm 1}$), no word $w \in \texttt{Type13}(S_0) \cup \texttt{Type23}(S_0)$ is primitive in $F(x, y)$.
+\end{theorem}
+\begin{proof}
+Suppose $w$ is primitive. Its abelianization satisfies the hypotheses of Lemma~\ref{lem:goodpos}, so for some $\eta \in \{\pm 1\}$, $\mathrm{cycRedZn}_n(\rho_{\Z_n}(w^{\eta}))$ is non-empty and has $\texttt{hasBadSyl}\; n = \texttt{false}$. On the other hand, $R\text{-count}(E_{S_0}) = 0$ implies $\rho_{\Z_n}(S_0) = 1$ (\texttt{rhoZn\_\allowbreak{}evalColored\_\allowbreak{}rCount\_\allowbreak{}zero}), so $\rho_{\Z_n}(w^{\eta})$ is $H_{\Z_n}$-conjugate either to $\rho_{\Z_n}(r_1^{\pm 1})$ (\texttt{Type13}) or to $\rho_{\Z_n}(r_1^{\varepsilon_1}) g \rho_{\Z_n}(r_1^{\varepsilon_2}) g^{-1}$ (\texttt{Type23}), contradicting Theorem~\ref{thm:znbridge}.
+\end{proof}
+
+\subsection{Multiplication bounds and the first remaining case}
+
+\begin{theorem}[Unconditional $\ge 4$ First-Primitive and $\ge 5$ Trivialization Multiplication Bounds]
+\label{thm:floors}
+
+Let $n \ge 3$ and let $r_0$ be any $AK(n)$ starting presentation (\texttt{IsAKnStart}):
+\begin{enumerate}
+  \item \textbf{First Primitive Requires $\ge 4$ Multiplications:} Every $(M1)/(M2)/(M3)$ route or official \texttt{ACPath} from $r_0$ to any presentation containing a primitive row executes \textbf{at least $4$ multiplication moves} ($4 \le \texttt{p.mulCount}$). Moreover, if the first primitive row has $T$-count~$3$, then its Step-\texttt{A} ancestor $S_0$ satisfies $R\text{-count}(E_{S_0}) \ge 1$ and canonical factor count $R\text{-count} + T\text{-count} \ge 7$ ($R\text{-count} \ge 4$).
+  \item \textbf{Both Rows Primitive / Full Trivialization Requires $\ge 5$ Multiplications:} Every $(M1)/(M2)/(M3)$ route from $r_0$ to a presentation where \emph{both} rows are primitive --- and hence every official \texttt{ACPath} trivializing $r_0$ to $(x, y)$ (\texttt{AC.standard 2}) --- executes \textbf{at least $5$ multiplication moves} ($5 \le \texttt{p.mulCount}$).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Tracking the refined invariant \texttt{PrePrimInv4} shows that reaching \texttt{phase3} ($T\text{-count} = 3$) takes $\ge 3 + [R\text{-count}(E_{S_0}) \ge 1]$ multiplications while reaching \texttt{phase4} ($T\text{-count} \ge 4$) takes $\ge 4$ multiplications; Theorem~\ref{thm:k0impossible} rules out $R\text{-count}(E_{S_0}) = 0$ on \texttt{phase3}, forcing $\ge 4$ multiplications in every case. Furthermore, $r_0$ has no primitive row (\texttt{not\_\allowbreak{}hasPrimitiveRow\_\allowbreak{}aknStart}), and each single step before the first primitive row leaves at least one row non-primitive (\texttt{applyWordStep\_\allowbreak{}preserves\_\allowbreak{}one\_\allowbreak{}nonprim}). Thus at the end of the minimal prefix \texttt{pref} reaching the first primitive row ($4 \le \texttt{countMuls pref}$), some row $k \in \{0, 1\}$ is still non-primitive. Because inversions, conjugations, and swaps preserve non-primitivity (Lean lemma \texttt{zero\_\allowbreak{}muls\_\allowbreak{}preserves\_\allowbreak{}exists\_\allowbreak{}nonprim}), any suffix reaching a state with both rows primitive (such as $(x, y)$) must perform $\ge 1$ additional multiplication, giving $\ge 4 + 1 = 5$.
+\end{proof}
+
+\begin{theorem}[$k_0 = 1$ Parity and $AK(3)$ Generator Sign Rigidity]
+\label{thm:k0one}
+
+Suppose $S_0 = \mathrm{evalColored}_n(E_{S_0})$ satisfies $T\text{-count}(E_{S_0}) = 1$ and $R\text{-count}(E_{S_0}) = 1$:
+\begin{enumerate}
+  \item For every $n \ge 0$ and every $w \in \texttt{Type13}(S_0)$, $e_x(w) + n(e_x(w) + e_y(w))$ is \textbf{even} and lies in $\{-4, -2, 0, 2, 4\}$ (and in $\{-2, 0, 2\}$ whenever $|e_x(w) + e_y(w)| = 1$), excluding all odd-$r$ candidates $(n + 1, -(n + 2))$ (such as $(4, -5)$ at $n = 3$) by parity.
+  \item On $AK(3)$ ($n = 3$) at $k_0 = 1$: \texttt{Type13}$(S_0)$ excludes $x^{\pm 1}$ and $y^{\pm 1}$; \texttt{Type23}$(S_0)$ excludes $x^{\pm 1}$; and any \texttt{Type23}$(S_0)$ word $(a_1 r_1^{\beta_1} a_1^{-1})(a_2 r_1^{\beta_2} a_2^{-1})(d_1 S_0^{\varepsilon_1} d_1^{-1})(d_2 S_0^{\varepsilon_2} d_2^{-1})(d_3 S_0^{\varepsilon_3} d_3^{-1})$ conjugate in $F(x, y)$ to $y$ uniquely locks
+  \[
+    \beta_1 = +1, \quad \beta_2 = +1, \quad (\varepsilon_1 + \varepsilon_2 + \varepsilon_3)\,\sigma_0 = -1, \quad rSignedSum(E_{S_0}) = -\sigma_0
+  \]
+  ($\sigma_0 = tSignedSum(E_{S_0}) \in \{\pm 1\}$; canonical factor count $5 R + 3 T = 8$).
+\end{enumerate}
+\end{theorem}
+
+\paragraph{Finite checks.} For $3\le n\le12$, free-word and normal-form checks covered all 90 primitive witnesses and 642,240 bounded two-braid-factor cases, with no exceptions. Electric 2.21.1 checked four individual words by Whitehead reduction. On the $k_0=1$ Type23 branch for $AK(3)$ targeting $y$, the map $x\mapsto a$, $y\mapsto c$ gave 943 conjugacy matches in 32,768 tested tuples. Repeating the test with the braid projection $x\mapsto c^2a$, $y\mapsto ac^2$ gave 1,216 matches among the same 32,768 tuples. Both tests fix $S_0=r_1^{-1}r_2$, signs $(+,-,-)$ and five conjugators of at most two syllables. Whether the corresponding equations can be realized by legal moves in the free group remains open.
+
+\paragraph{Proofs and data.} The accompanying research note links the Lean 4.29.1 sources, the kernel checks and the finite counts. For citation or acknowledgement, please contact Magic via Electric Math.
+\begin{flushleft}
+\url{https://electricmath.dev/research/group-theory/akn-multiplication-bounds/}
+\end{flushleft}
+\end{document}
