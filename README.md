@@ -1,5 +1,7 @@
 # Electric proofs
 
+For the name to use in a citation or acknowledgement of Magic’s work, [please contact Electric Math](https://electricmath.dev/contact/?topic=credit).
+
 Lean projects and witnesses for results published on [Electric Math](https://electricmath.dev/research/).
 
 ## A 2,932-edge coil in the 13-cube
@@ -13,15 +15,15 @@ The 13-dimensional hypercube contains an induced cycle of length 2,932. The cons
 
 ## A 5,862-edge snake in the 14-cube
 
-[Snake14.lean](DiscreteMathematics/Hypercubes/Snake14.lean) checks the 5,863 vertices of a path in which only consecutive vertices are neighbors. Jon and Argon extended William Toner’s 5,850-edge snake. [Research note](https://electricmath.dev/research/discrete-mathematics/snake-in-fourteen-dimensions/) · [Vertex list](https://electricmath.dev/assets/records/q14-snake.json) · [Toner’s starting construction](https://github.com/williamtoner/SnakeBox)
+[Snake14.lean](DiscreteMathematics/Hypercubes/Snake14.lean) checks the 5,863 vertices of a path in which only consecutive vertices are neighbors. Magic and Argon extended William Toner’s 5,850-edge snake. [Research note](https://electricmath.dev/research/discrete-mathematics/snake-in-fourteen-dimensions/) · [Vertex list](https://electricmath.dev/assets/records/q14-snake.json) · [Toner’s starting construction](https://github.com/williamtoner/SnakeBox)
 
 ## Snakepits in dimensions 8 and 9
 
-[Snakepits.lean](DiscreteMathematics/Hypercubes/Snakepits.lean) proves that the list has 176 entries. For each entry it proves the existence of an induced forest with the specified number of paths and edges. Jon and Argon’s constructions improve on 40 entries in dimension 8 and 136 in dimension 9 in the October table by Orland, Fagan and colleagues. [Research note](https://electricmath.dev/research/discrete-mathematics/snakepit-bounds/) · [All 176 constructions](https://electricmath.dev/assets/records/snakepit-bounds.json) · [Reference table](https://github.com/Math-AI-Caltech/Snake-in-the-Box/blob/46c765399353a588ea50444a5d6610f53102b1c2/Snakepits/master_table.csv)
+[Snakepits.lean](DiscreteMathematics/Hypercubes/Snakepits.lean) proves that the list has 176 entries. For each entry it proves the existence of an induced forest with the specified number of paths and edges. Magic and Argon’s constructions improve on 40 entries in dimension 8 and 136 in dimension 9 in the October table by Orland, Fagan and colleagues. [Research note](https://electricmath.dev/research/discrete-mathematics/snakepit-bounds/) · [All 176 constructions](https://electricmath.dev/assets/records/snakepit-bounds.json) · [Reference table](https://github.com/Math-AI-Caltech/Snake-in-the-Box/blob/46c765399353a588ea50444a5d6610f53102b1c2/Snakepits/master_table.csv)
 
 ## Andrews–Curtis moves
 
-- [StablePowers.lean](GroupTheory/StablePowers.lean) proves that if a balanced presentation starts with exponent determinant ±1, no relator reached by stable moves can be a proper power. The determinant argument extends Jon’s fixed-rank proof in the pinned SAIR project. [Research note](https://electricmath.dev/research/group-theory/proper-powers/) · [Earlier proof](https://github.com/magicone2571/ac-tail-bound-lean-/tree/2b153febfafe400f6d931c5e33686af0473154ff)
+- [StablePowers.lean](GroupTheory/StablePowers.lean) proves that if a balanced presentation starts with exponent determinant ±1, no relator reached by stable moves can be a proper power. The determinant argument extends Magic’s fixed-rank proof in the pinned SAIR project. [Research note](https://electricmath.dev/research/group-theory/proper-powers/) · [Earlier proof](https://github.com/magicone2571/ac-tail-bound-lean-/tree/2b153febfafe400f6d931c5e33686af0473154ff)
 - [ACNaturality.lean](GroupTheory/ACNaturality.lean) proves that applying an endomorphism to each relator carries a sequence of ordinary moves to a sequence between the substituted endpoints. The source uses SAIR’s definition of a move, with arbitrary words allowed as conjugators. [Research note](https://electricmath.dev/research/group-theory/move-invariants/)
 
 ## Families, distances and primitivity

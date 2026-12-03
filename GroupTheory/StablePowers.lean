@@ -3,7 +3,7 @@ import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.GroupTheory.FreeGroup.Basic
 
 /-! Proper powers in balanced presentations. The exponent matrix and its fixed-rank
-invariants are from Jon’s public SAIR proof. The stable extension is from the
+invariants are from Magic’s public SAIR proof. The stable extension is from the
 December formalization. See the project README for the source and credits. -/
 namespace StablePowers
 
