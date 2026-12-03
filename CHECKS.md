@@ -97,11 +97,14 @@ The signed theorem, `TheoremQUnconditional.theoremQ_signed`, derives conjugacy i
 
 In `AKnThreeTAnalysis`, the generator identities hold for n ≥ 1. The two `pareto_optimality` theorems give their minimal factor counts for n ≥ 2. The two `three_T_factor_separation` theorems and `three_T_k0_zero_excludes_generators` concern generator targets for n ≥ 3. Projection of the identities to a quotient preserves them.
 
+The four additional modules cover normal forms in the free product of the cyclic groups of orders n and n + 1, the finite syllable tables, induction on arbitrary conjugating words, and the path bounds. In `AKnThreeTDualObstruction`, the main statements are `three_T_k0_zero_impossible_all_n`, `akn_ac_path_first_primitive_min_four_all_n` and `akn_trivialization_min_five_mults_all_n`. The one-braid-factor statements are `k0_one_type13_r_even` and `ak3_k0_one_generator_sign_rigidity`.
+
 From the root of this checkout with its pinned toolchain:
 
 ```sh
-lake build AKnThreeTAnalysis
-for module in AKOneT TheoremQUnconditional TheoremBAllN AKnTwoTAllN AKnThreeTAnalysis; do
+lake build AKnThreeTDualObstruction
+for module in AKOneT TheoremQUnconditional TheoremBAllN AKnTwoTAllN AKnThreeTAnalysis \
+  AKnZnQuotient AKnZnFiniteChecks AKnZnBridgeObstruction AKnThreeTDualObstruction; do
   lake env leanchecker "$module" || exit 1
 done
 ```

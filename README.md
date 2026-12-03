@@ -38,12 +38,13 @@ The December 3 additions include [60 trivial-group certificates](GroupTheory/Tri
 
 For every Akbulut–Kirby presentation AK(n) with n ≥ 3, the first primitive row on a plain path carries at least three occurrences of the power relator in its derivation. The proof uses the signed relative quadratic theorem, the restrictions on zero through two factors, and a count along the allowed moves.
 
-Three occurrences also suffice in free-group identities for x and y. Whether a legal path can reach a first primitive row with that count is open.
+Three occurrences also suffice in free-group identities for x and y. At that count, both possible path forms reuse a one-T word three times. A new proof excludes every primitive target if this word contains zero braid factors. For every n ≥ 3 a plain path needs at least four multiplication moves to reach its first primitive row and at least five to reach (x, y). The case with one or more braid factors in the shared word remains open.
 
 - [Signed relative quadratic equation](GroupTheory/TheoremQUnconditional.lean)
 - [Restrictions on zero, one and two factors](GroupTheory/TheoremBAllN.lean)
 - [First primitive row on an Andrews–Curtis path](GroupTheory/AKnTwoTAllN.lean)
 - [Three-T certificates and restrictions on the shared word](GroupTheory/AKnThreeTAnalysis.lean)
+- [The free-product obstruction, multiplication bounds and AK(3) sign restrictions](GroupTheory/AKnThreeTDualObstruction.lean)
 - [How to reproduce the AK checks](CHECKS.md#ak-family-proofs)
 
 ## Build and check
