@@ -32,6 +32,8 @@ The group-theory files cover the selected group-theory notes, including the unif
 
 The December 3 additions include [60 trivial-group certificates](GroupTheory/TrivialGroupCertificates.lean), the [exact distance between conjugate words](GroupTheory/ConjugationDistance.lean), [Miller–Schupp multiplication counts](GroupTheory/MillerSchuppMultiplications.lean), and the [Miller–Schupp boundary identity](GroupTheory/MillerSchuppBoundary.lean). The [protected-relator proof](GroupTheory/ProtectedDoublingRelator.lean) for the presentation with y⁻³xy³ = x² uses the [truncated algebra over the field of five elements](GroupTheory/TruncatedAlgebra.lean).
 
+[HelperPowerBounds.lean](GroupTheory/HelperPowerBounds.lean) checks how the cost of erasing a power grows with its exponent and the number of available helpers. The recurrence bound is one part of the Miller–Schupp distance project.
+
 ## Build and check
 
 Install Elan, then run the commands below from the project root. The manifest pins Lean 4.29.1, mathlib, and the public project that supplies SAIR’s move definitions. [Elan instructions](https://lean-lang.org/install/)

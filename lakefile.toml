@@ -24,7 +24,7 @@ roots = ["Snake14", "Snakepits"]
 [[lean_lib]]
 name = "GroupResults"
 srcDir = "GroupTheory"
-roots = ["ACNaturality", "StablePowers", "MillerSchupp", "ShearDistance", "FibonacciBound", "RelativeQuadratic", "AKQuadraticCore", "TwoEvent", "MoveLaws", "UniversalRewrites", "PrimitiveShort", "CommutatorBound", "TraceGuard", "QuotientBound", "MS5Conjugations", "TwoFamilies", "CommonBasis", "LinearDistance", "NoHelper", "OneHelper", "RankBalance", "ConjugationDistance", "MillerSchuppBoundary", "TrivialGroupCertificates", "MillerSchuppMultiplications", "TruncatedAlgebra", "ProtectedDoublingRelator"]
+roots = ["ACNaturality", "StablePowers", "MillerSchupp", "ShearDistance", "FibonacciBound", "RelativeQuadratic", "AKQuadraticCore", "TwoEvent", "MoveLaws", "UniversalRewrites", "PrimitiveShort", "CommutatorBound", "TraceGuard", "QuotientBound", "MS5Conjugations", "TwoFamilies", "CommonBasis", "LinearDistance", "NoHelper", "OneHelper", "RankBalance", "ConjugationDistance", "MillerSchuppBoundary", "TrivialGroupCertificates", "MillerSchuppMultiplications", "TruncatedAlgebra", "ProtectedDoublingRelator", "HelperPowerBounds"]
 
 [[require]]
 name = "ACStatement"
