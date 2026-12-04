@@ -101,12 +101,18 @@ The four additional modules cover normal forms in the free product of the cyclic
 
 In `AKnTwoRObstructionAndFourMul`, `rCount_le_two_never_primitive_all_n` allows any number of power factors. The seven-factor bound and the four remaining forms are in `akn_first_primitive_factors_ge_seven_and_m4_classification_all_n`. The generator restrictions and the inequality in the cyclic free product are in `akn_four_mult_generator_exclusions_all_n` and `sawtooth_x_quasimorphism_bound`.
 
+The two reductions for arbitrary conjugating words are `three_R_zn_coat_reduction` and `three_T_c2c3_coat_reduction`. The AK(3) result is `ac00399_four_mult_collapsed_frontier`. Its eight-factor conclusion supplies a canonical representation at exactly four multiplications. For AK(4), see `ak4_first_primitive_min_five_mults` for the factor counts and `ak4_trivialization_min_six_mults` for a full plain reduction. Five table modules in `GroupTheory/Dec01/` contain kernel proofs for the finite cores at n = 3 and 4.
+
 Run these commands from the repository root with the pinned toolchain.
 
 ```sh
-lake build AKnTwoRObstructionAndFourMul
+lake build AK4FiveMulLowerBound
 for module in AKOneT TheoremQUnconditional TheoremBAllN AKnTwoTAllN AKnThreeTAnalysis \
-  AKnZnQuotient AKnZnFiniteChecks AKnZnBridgeObstruction AKnThreeTDualObstruction AKnTwoRObstructionAndFourMul; do
+  AKnZnQuotient AKnZnFiniteChecks AKnZnBridgeObstruction AKnThreeTDualObstruction AKnTwoRObstructionAndFourMul \
+  AKnCoatReductionAllN AKnC2C3CoatReductionAllN AKnThreeRTrichotomy \
+  Dec01.AK3FourMulFiniteChecks Dec01.AK4ZnFiniteChecks Dec01.AK4C2C3LeftChecks \
+  Dec01.AK4C2C3RightChecks Dec01.AK4FourMulFiniteChecks \
+  AKnThreeRAndW43Obstruction AK4FiveMulLowerBound; do
   lake env leanchecker "$module" || exit 1
 done
 ```

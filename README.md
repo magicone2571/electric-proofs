@@ -42,6 +42,12 @@ Three occurrences also suffice in free-group identities for x and y. At that cou
 
 At any power-factor count, two braid factors cannot produce a primitive word when n ≥ 3. Along a plain path the first primitive row has at least seven original-relator factors in its derivation. If it first appears at four multiplications, its word must admit one of four forms. The signed sawtooth bound and generator exclusions are in the same module.
 
+For AK(3), two seven-factor forms are impossible. A first primitive at the fourth multiplication would have an eight-factor representation of type (3,5) or (5,3), where the counts refer to braid and power factors. For AK(4), all four forms are impossible. At least five multiplications are needed to reach a primitive row and at least six to reach the standard pair.
+
+- [Three braid conjugates in the cyclic free product](GroupTheory/AKnCoatReductionAllN.lean)
+- [Three power conjugates in the braid quotient](GroupTheory/AKnC2C3CoatReductionAllN.lean)
+- [The two remaining AK(3) forms](GroupTheory/AKnThreeRAndW43Obstruction.lean)
+- [The five- and six-multiplication bounds for AK(4)](GroupTheory/AK4FiveMulLowerBound.lean)
 - [Two-braid obstruction, four-multiplication classification and sawtooth bound](GroupTheory/AKnTwoRObstructionAndFourMul.lean)
 - [First primitive rows and multiplication bounds (PDF)](https://electricmath.dev/evidence/akn-multiplication-bounds.pdf)
 - [Signed relative quadratic equation](GroupTheory/TheoremQUnconditional.lean)
