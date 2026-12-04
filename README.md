@@ -97,3 +97,12 @@ done
 ```
 
 [Build record and theorem names](CHECKS.md)
+
+## Stable power erasure and rank-two presentations
+
+The stable power proof gives bounds for reducing (x, yxᴺ) with temporary generators. The protected-relator proof covers 644 Miller–Schupp relatives. Two certificate lists prove that 624 specified presentations give the trivial group.
+
+- [Stable power bounds](GroupTheory/Ext/StablePowerErasure.lean)
+- [Protected-relator theorem](GroupTheory/Ext/BSCollinsFL17.lean) and [644 instances](GroupTheory/Ext/FL17All644.lean)
+- [Certificate checker](GroupTheory/Ext/UP13TrivialityCore.lean), [381 census presentations](GroupTheory/Ext/UP13All381.lean) and [243 additional presentations](GroupTheory/Ext/UP13Extended.lean)
+- [Build and kernel-check instructions](CHECKS.md#stable-power-erasure-and-rank-two-presentations)

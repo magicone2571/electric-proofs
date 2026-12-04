@@ -35,3 +35,9 @@ rev = "2b153febfafe400f6d931c5e33686af0473154ff"
 name = "SurfaceTopology"
 srcDir = "Topology"
 roots = ["FakeSurfaceTwistParity", "AK3FakeSurfaceLuneAndGauge"]
+
+[[lean_lib]]
+name = "Ext"
+srcDir = "GroupTheory"
+roots = ["Ext.StablePowerErasure", "Ext.FL17All644", "Ext.UP13All381", "Ext.UP13Extended"]
+globs = ["Ext.+"]

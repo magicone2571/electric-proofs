@@ -116,3 +116,35 @@ for module in AKOneT TheoremQUnconditional TheoremBAllN AKnTwoTAllN AKnThreeTAna
   lake env leanchecker "$module" || exit 1
 done
 ```
+
+## Stable power erasure and rank-two presentations
+
+With Lean 4.29.1 and the pinned dependencies, build the power bounds, the obstruction for 644 protected relators and the normal-closure checker from the repository root.
+
+```sh
+lake build Ext.StablePowerErasure Ext.FL17All644 Ext.UP13TrivialityCore
+lake env leanchecker Ext.StablePowerErasure
+lake env leanchecker Ext.FL17All644
+lake env leanchecker Ext.UP13TrivialityCore
+```
+
+The two census lists import 258 independent certificate files. To rebuild and kernel-check them with at most two files compiling at a time, run the following from the same directory after the commands above. The object files take several gigabytes.
+
+```sh
+lake env bash -eu <<'LEAN_CHECK'
+out=.lake/build/lib/lean/Ext
+for prefix in UP13All381 UP13Extended; do
+  printf '%s\n' GroupTheory/Ext/"${prefix}"Part*.lean |
+    xargs -P 2 -n 1 bash -ec '
+      src=$1
+      name=$(basename "$src" .lean)
+      lean -j1 --root=GroupTheory -DautoImplicit=false -DwarningAsError=true -o ".lake/build/lib/lean/Ext/$name.olean" "$src"
+      leanchecker "Ext.$name"
+    ' _
+  lean --root=GroupTheory -DautoImplicit=false -DwarningAsError=true -o "$out/$prefix.olean" "GroupTheory/Ext/$prefix.lean"
+  leanchecker "Ext.$prefix"
+done
+LEAN_CHECK
+```
+
+The 3 December archive recheck covered 311 modules with 27,485 theorem declarations. The public census checker, both lists, all 258 certificate files and the list of 644 protected relators are byte-for-byte copies of the checked sources. The public power and conjugacy proofs import the corresponding definitions from this repository. The census theorems establish group triviality for each listed presentation.
