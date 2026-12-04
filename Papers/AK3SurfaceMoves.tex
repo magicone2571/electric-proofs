@@ -1,0 +1,135 @@
+\documentclass[11pt]{article}
+\usepackage[paperwidth=7.1in,paperheight=9.35in,left=.77in,right=.77in,top=.85in,bottom=.8in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,array,microtype,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{224939}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdfauthor={Magic},pdftitle={Local moves on the seven-vertex AK(3) fake surface},pdfsubject={Twist counts, local equivalences and bounded searches}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Electric Math}\fancyhead[R]{\small AK(3) and fake surfaces}\fancyfoot[C]{\small\thepage}
+\setlength{\headheight}{15pt}\setlength{\parindent}{0pt}\setlength{\parskip}{.58em}
+\newcommand{\parthead}[1]{\section*{\color{ink}#1}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ak}{\mathrm{AK}(3)}
+\newcommand{\lref}[2]{\href{#1}{#2}}
+\begin{document}
+{\Large\bfseries Local moves on the seven-vertex\\[3pt] AK(3) fake surface\par}
+{\large Magic}\par
+3 December 2026 \hfill Public edition
+
+\parthead{The question}
+Lucas Fagan and J. McCammond constructed a cellular fake surface for $\ak$. Its singular graph has seven vertices. Two of its eight faces carry a twist. Can a sequence of local moves remove both twists? This is one approach to the stable Andrews--Curtis problem for $\ak$.
+
+Two results narrow the search. First, all twelve local frames for a forward $T$ move on a non-loop edge give the same replacement up to relabeling. For a forward $U$ move at a vertex, three pairings cover all twenty-four frames. Second, in the six-move twist model there are only two ways to remove the last positive twist count. An inverse $U$ move can reach zero from an odd count. An inverse lune move can reach zero directly from two.
+
+\textbf{What the search reached.} Allowing the lune in both directions and two specified disk shortcuts gave 2,814,494 reachable classes with at most ten stored vertices. The least twist count was two. A separate search sampled surfaces with up to eighteen vertices and reached the same minimum. A reduction of $\ak$ remains open.
+
+\textbf{Notation.} Write $c$ for the number of true vertices and $\tau$ for the number of twisted faces. The letters $T$, $U$ and $V$ denote local surface moves throughout this paper. A bigon is a face with two boundary edges.
+
+\newpage
+\parthead{1\quad Counting local choices}
+A true vertex has four edge ends, called ports. Its link is the complete graph $K_4$. Across an edge, a permutation identifies the ports at one end with those at the other. A relabeling of vertices and local ports gives the same surface when it intertwines these edge identifications. It preserves the face walks and the transport of the two side sheets around each face.
+
+\textbf{The triangle move $T$.} Choose a non-loop edge, one of its two orientations and an ordering of the three outer slots. This gives $2\cdot 3!=12$ frames. A permutation of the slots permutes the three new vertices. For an odd permutation it also exchanges the two internal ports. Reversing the original edge exchanges the appropriate end ports. In each case the relabeling agrees with the old attachments outside the replacement. One representative therefore suffices at a fixed edge.
+
+\textbf{The bigon move $U$.} A frame orders the four ports at a vertex. Splitting them into two unordered pairs gives three possibilities:
+\[
+  01\mid23,\qquad 02\mid13,\qquad 03\mid12 .
+\]
+Permuting labels within the replacement carries each of the twenty-four frames to a representative of one of these pairings. Depending on symmetries of the surrounding surface, different pairings can themselves give isomorphic results.
+
+\textbf{What was checked.} The Lean proof gives intertwining identities for the local port permutations. A separate enumeration compared the resulting whole surfaces up to isomorphism. Across 2,001 surfaces, the comparison covered 35,674 non-loop edges and 17,890 vertices. It found zero extra classes from the other frames. This resolves the local choice raised by the six choices of each kind described on page 81 of Fagan's thesis. The earlier eleven-vertex program and its other move generators have a separate verification history.
+
+\newpage
+\parthead{2\quad What a lune does to a face}
+Follow the two side sheets around a face. On return they either keep their labels or exchange them. Assign the face a bit $t=0$ in the first case and $t=1$ in the second. The count $\tau$ is the sum of these bits over the faces.
+
+A forward lune $V$ adds two vertices and an untwisted bigon, and splits a host face $C$ into $C_1$ and $C_2$. In the face-splitting model the two new connectors act as the identity on the side labels. If $m_1,m_2$ are the side permutations on the two arcs of the old boundary, its return permutation is $m_2m_1$. Since a permutation of two sheets is determined by one bit,
+\[
+ t_C=t_{C_1}\mathbin{\oplus}t_{C_2}.
+\]
+The new bigon contributes zero. These are all the possibilities:
+\begin{center}
+\begin{tabular}{ccc}\toprule
+Host bit & New face bits & Change in $\tau$\\\midrule
+0 & $0,0$ & 0\\
+0 & $1,1$ & $+2$\\
+1 & $0,1$ or $1,0$ & 0\\\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{The homology check.} Euler characteristic alone cannot establish that an attachment preserves integral homology. The construction report describes a twisted attachment on opposite traversals of the same edge with Euler characteristic one and reduced boundary determinant of absolute value two. Its first homology is $\Z/2$, the torsion seen in a projective plane. The search uses two distinct supporting edges and tests that the boundary matrix after tree collapse has determinant $\pm1$.
+
+The largest ten-vertex run recorded 237,358 admissible forward placements. All 237,358 obeyed the bit equation and the predicted change in $\tau$. In a sample of 10,000 placements, an inverse move recovered the parent isomorphism class each time.
+
+\newpage
+\parthead{3\quad The last step to zero twists}
+Consider the twist-count model for $T,U,V$ and their inverses. A $T$ move preserves $\tau$ in either direction. A forward $U$ inserts a twisted bigon and flips the old faces that meet the split vertex an odd number of times. If $o_u$ and $o_t$ count the previously untwisted and twisted faces among them, then
+\[
+ \tau_{\rm after}-\tau_{\rm before}=1+o_u-o_t .
+\]
+The six corner visits have even total, so $o_u+o_t$ is even. Both directions of $U$ change parity. A forward $U$ always leaves at least its new twisted bigon. A forward $V$ preserves or raises the count.
+
+\textbf{Classification.} Take the first transition to zero on a six-move path starting at $\tau>0$. Its predecessor has positive twist count. Lean's step classification leaves two cases.
+\begin{enumerate}
+\item An inverse $U$ contracts a twisted bigon. Read the move backwards from the twist-free surface. There $o_t=0$, so the positive count immediately before contraction was $1+o_u$, with $o_u$ even.
+\item An inverse $V$ contracts an untwisted bigon. The positive count immediately beforehand was two. The two faces that merge must both be twisted, while all the other faces are untwisted. The merged face has bit $1\oplus1=0$.
+\end{enumerate}
+
+For a path from $\tau=2$ to zero, the total number of $U$ and $U^{-1}$ steps is even. If $V^{-1}$ is unavailable, the predecessor of the first zero has odd twist count. The count at that one step and the parity of the whole path answer different questions.
+
+Lean proves this classification for paths in the stated twist-count model. Geometric interpretation uses the local attachment and face-splitting rules. A sequence of abstract counts by itself does not supply gluings for a path from $\ak$.
+
+\newpage
+\parthead{4\quad Two explicit surfaces}
+\textbf{The seven-vertex starting surface.} The graph $C_7(1,2)$ joins each residue modulo seven to its neighbors at distances one and two. It has fourteen edges. Fagan's face words and the gluing data give eight faces. In the order used by the Lean certificate:
+\begin{center}
+\begin{tabular}{crrrrrrrr}\toprule
+Face & 1&2&3&4&5&6&7&8\\
+\midrule
+Length &7&4&5&6&6&5&5&4\\
+Twist bit &0&0&1&0&0&1&0&0\\\bottomrule
+\end{tabular}
+\end{center}
+The face lengths sum to 42, counting each edge three times. The Euler characteristic is $7-14+8=1$. Tracing the side labels distinguishes the two twisted pentagons from the untwisted pentagon. All eight walks close in the Lean model. The public checker also verifies that the walks and their reversals cover each of the 84 directed corners exactly once. Electric 2.21.1 independently recovered the same counts and checked the $K_4$ vertex links.
+
+\textbf{An inverse lune can clear both twists.} The abalone is a one-vertex spine with $\tau=0$. A forward lune can produce a three-vertex surface with $\tau=2$. The Lean certificate checks side transport on its four listed faces. Their lengths are 3, 11, 2 and 2, and two are twisted. In the construction audit six forward placements produced two twists, and all six admitted an inverse returning to the one-vertex abalone. Thus the direct transition $2\to0$ actually occurs in this example.
+
+On the seven-vertex $\ak$ surface, every face has length at least four. The starting surface therefore has no bigon to contract. Any use of the inverse-lune case there requires earlier moves that create the appropriate configuration.
+
+\newpage
+\parthead{5\quad Reachable surfaces by vertex limit}
+The enumeration started from the specified $\ak$ surface and identified surfaces up to relabeling. Each of the six runs below exhausted its queue within its own vertex and move limits. The baseline already allowed inverse $V$.
+\begin{center}
+\begin{tabular}{lrr}\toprule
+Allowed moves & $c\le9$ & $c\le10$\\\midrule
+$T^{\pm1},U^{\pm1},V^{-1}$ &31,971&2,130,541\\
+Add forward $V$ &32,804&2,220,049\\
+Add boundary disk shortcuts &46,470&2,814,494\\\bottomrule
+\end{tabular}
+\end{center}
+The last row also uses the implemented embedded twisted-triangle and untwisted-quadrilateral reductions at the vertex ceiling. Each counts as a single shortcut between stored surfaces. Expanding a shortcut into elementary moves can temporarily exceed that ceiling.
+
+With the six elementary moves at ten vertices, adding forward $V$ brought in 89,508 more classes. In the run with shortcuts, 80,199 inverse-lune transitions lowered $\tau$ by two. None reached zero. In all six runs the smallest vertex count was seven and the smallest twist count was two.
+
+\textbf{A higher, sampled search.} From the eleven seven-vertex seeds, 30,000 expansions discovered 2,819,880 distinct surfaces with at most eighteen vertices. Grouping the search by vertex count and twist parity allowed it to explore all heights from seven to eighteen. Its minima were again seven vertices and two twists. On a scrambled abalone control, the same search reached one vertex and zero twists from thirteen vertices and seven twists in 239 expansions.
+
+Electric's separate $T/U$ beam search allowed up to sixteen vertices. It expanded 341 states, discovered 373 and replayed five witnesses. Its minima also matched. A separate Electric queue search stopped at its node budget. The six completed counts in the table came from the C++ enumeration.
+
+\newpage
+\parthead{6\quad What remains open}
+For the six-move approach, the question is now concrete. Can an $\ak$ surface reach a twisted bigon whose inverse $U$ removes the last twists, or an untwisted bigon between its only two twisted faces? The bounded queues and the higher sampled run found neither way to reach zero.
+
+A path could require more vertices, and other geometric moves have their own hypotheses. The local frame proof addresses choices within $T$ and $U$. It gives no general completeness theorem for the search implementation. Lackenby's Theorem 1.3 concerns thickenable balanced presentations of the trivial group. Applying that theorem requires establishing its topological hypothesis for a presentation on the proposed path. Both the plain and the stable Andrews--Curtis questions for $\ak$ remain open.
+
+\textbf{Proof and computation.} The public Lean project pins Lean 4.29.1 and includes both the twist-parity dependency and the new local proofs. The numerical tables come from a separate C++20 search. The website links the Lean sources and the search records.
+\begin{itemize}
+\item \lref{https://electricmath.dev/research/topology/last-twist-on-the-ak3-surface/}{Lean statements and the two ways to reach zero}
+\item \lref{https://electricmath.dev/research/topology/ak3-lune-search/}{Search limits, results and machine-readable counts}
+\end{itemize}
+
+\textbf{Sources}
+\begin{itemize}
+\item L. Fagan. \emph{The Stable Andrews--Curtis Conjecture and Generic 2-Polyhedra}. UC Santa Barbara, 2025. Pages 77 and 81 give the starting data and local choices. \lref{https://escholarship.org/uc/item/6fm617h4}{Thesis}
+\item L. Fagan and J. McCammond. \emph{Fake surfaces for some potential Andrews--Curtis counterexamples}. The construction of the family. \lref{https://arxiv.org/abs/2611.31420}{Preprint}
+\item M. Lackenby. \emph{The stable Andrews--Curtis conjecture and thickenable presentations of the trivial group}. Theorem 1.3. \lref{https://arxiv.org/abs/2606.06122v1}{Preprint}
+\end{itemize}
+\end{document}

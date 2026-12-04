@@ -57,6 +57,16 @@ Lean checks 1,406 shortenings with left sides of at most six moves. It also chec
 
 To check these lists in this repository, run `lake build MarkedLawSeed`, then `lake env leanchecker MarkedLawSeed`.
 
+## The seven-vertex AK(3) surface
+
+The local proofs compare the frames for the triangle and bigon moves and classify the first transition to zero twisted faces in the six-move twist model. The public certificate traces the eight faces of the AK(3) example and checks that they cover all 84 directed corners exactly once.
+
+- [Local moves and concrete surfaces](Topology/AK3FakeSurfaceLuneAndGauge.lean)
+- [Face tracing and twist parity](Topology/FakeSurfaceTwistParity.lean)
+- [Public paper source](Papers/AK3SurfaceMoves.tex)
+
+Run `lake build SurfaceTopology`, then `lake env leanchecker AK3FakeSurfaceLuneAndGauge`.
+
 ## Build and check
 
 Install Elan, then run the commands below from the project root. The manifest pins Lean 4.29.1, mathlib, and the public project that supplies SAIR’s move definitions. [Elan instructions](https://lean-lang.org/install/)

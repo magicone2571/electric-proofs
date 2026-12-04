@@ -1,6 +1,6 @@
 name = "ElectricProofs"
 version = "0.1.0"
-defaultTargets = ["Coil13", "Hypercubes", "GroupResults"]
+defaultTargets = ["Coil13", "Hypercubes", "GroupResults", "SurfaceTopology"]
 
 [leanOptions]
 autoImplicit = false
@@ -30,3 +30,8 @@ roots = ["ACNaturality", "StablePowers", "MillerSchupp", "ShearDistance", "Fibon
 name = "ACStatement"
 git = "https://github.com/magicone2571/ac-tail-bound-lean-.git"
 rev = "2b153febfafe400f6d931c5e33686af0473154ff"
+
+[[lean_lib]]
+name = "SurfaceTopology"
+srcDir = "Topology"
+roots = ["FakeSurfaceTwistParity", "AK3FakeSurfaceLuneAndGauge"]
