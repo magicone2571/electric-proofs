@@ -99,12 +99,14 @@ In `AKnThreeTAnalysis`, the generator identities hold for n ≥ 1. The two `pare
 
 The four additional modules cover normal forms in the free product of the cyclic groups of orders n and n + 1, the finite syllable tables, induction on arbitrary conjugating words, and the path bounds. In `AKnThreeTDualObstruction`, the main statements are `three_T_k0_zero_impossible_all_n`, `akn_ac_path_first_primitive_min_four_all_n` and `akn_trivialization_min_five_mults_all_n`. The one-braid-factor statements are `k0_one_type13_r_even` and `ak3_k0_one_generator_sign_rigidity`.
 
-From the root of this checkout with its pinned toolchain:
+In `AKnTwoRObstructionAndFourMul`, `rCount_le_two_never_primitive_all_n` allows any number of power factors. The seven-factor bound and the four remaining forms are in `akn_first_primitive_factors_ge_seven_and_m4_classification_all_n`. The generator restrictions and the inequality in the cyclic free product are in `akn_four_mult_generator_exclusions_all_n` and `sawtooth_x_quasimorphism_bound`.
+
+Run these commands from the repository root with the pinned toolchain.
 
 ```sh
-lake build AKnThreeTDualObstruction
+lake build AKnTwoRObstructionAndFourMul
 for module in AKOneT TheoremQUnconditional TheoremBAllN AKnTwoTAllN AKnThreeTAnalysis \
-  AKnZnQuotient AKnZnFiniteChecks AKnZnBridgeObstruction AKnThreeTDualObstruction; do
+  AKnZnQuotient AKnZnFiniteChecks AKnZnBridgeObstruction AKnThreeTDualObstruction AKnTwoRObstructionAndFourMul; do
   lake env leanchecker "$module" || exit 1
 done
 ```

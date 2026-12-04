@@ -23,15 +23,15 @@
 \newcommand{\GL}{\mathrm{GL}}
 \newcommand{\Aut}{\mathrm{Aut}}
 
-\title{Multiplication bounds and three power-relator factors in the Akbulut--Kirby family}
+\title{First primitive rows and multiplication bounds in the Akbulut--Kirby family}
 \author{Magic}
 \date{3 December 2026}
-\hypersetup{pdftitle={Multiplication bounds and three power-relator factors in the Akbulut-Kirby family},pdfauthor={Magic}}
+\hypersetup{pdftitle={First primitive rows and multiplication bounds in the Akbulut-Kirby family},pdfauthor={Magic}}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-A plain Andrews--Curtis path from $AK(n)$, $n\ge3$, requires at least four multiplication moves to reach its first primitive row and at least five to reach the standard pair. At the first primitive row, at least three copies of the power relator occur in its derivation. At exactly three copies, the path must reuse a one-copy word that already contains a braid-relator factor. We prove this last restriction for all conjugating words by passing to the free product of the cyclic groups of orders $n$ and $n+1$. For $AK(3)$, one braid factor in the shared word imposes further parity and sign conditions. Whether $AK(3)$ has a plain or stable reduction remains open.
+A plain Andrews--Curtis path from $AK(n)$, $n\ge3$, requires at least four multiplication moves to reach its first primitive row and at least five to reach the standard pair. At the first primitive row, at least three copies of the power relator occur in its derivation. At exactly three copies, the path must reuse a one-copy word that already contains a braid-relator factor. We prove this last restriction for all conjugating words by passing to the free product of the cyclic groups of orders $n$ and $n+1$. For $AK(3)$, one braid factor in the shared word imposes further parity and sign conditions. Across all power-factor counts we exclude every expression with at most two braid factors. On a path, the first primitive row needs at least seven original-relator factors. At exactly four multiplications, four forms remain. Whether $AK(3)$ has a plain or stable reduction remains open.
 \end{abstract}
 
 \paragraph{Notation.} Write $X=x^{-1}$ and $Y=y^{-1}$. The original rows of $AK(n)$ are the braid relator $r_1=YXYxyx$ and the power relator $r_2=x^n Y^{n+1}$. A primitive word belongs to a free basis. In an expression for a row, $R$-count and $T$-count count conjugates of $r_1^{\pm1}$ and $r_2^{\pm1}$, respectively. A multiplication move replaces one row by its product with the other, with the allowed order and sign. Reusing a word can copy several factors in a single move.
@@ -275,8 +275,129 @@ Suppose $S_0 = \mathrm{evalColored}_n(E_{S_0})$ satisfies $T\text{-count}(E_{S_0
 
 \paragraph{Finite checks.} For $3\le n\le12$, free-word and normal-form checks covered all 90 primitive witnesses and 642,240 bounded two-braid-factor cases, with no exceptions. Electric 2.21.1 checked four individual words by Whitehead reduction. On the $k_0=1$ Type23 branch for $AK(3)$ targeting $y$, the map $x\mapsto a$, $y\mapsto c$ gave 943 conjugacy matches in 32,768 tested tuples. Repeating the test with the braid projection $x\mapsto c^2a$, $y\mapsto ac^2$ gave 1,216 matches among the same 32,768 tuples. Both tests fix $S_0=r_1^{-1}r_2$, signs $(+,-,-)$ and five conjugators of at most two syllables. Whether the corresponding equations can be realized by legal moves in the free group remains open.
 
-\paragraph{Proofs and data.} The accompanying research note links the Lean 4.29.1 sources, the kernel checks and the finite counts. For citation or acknowledgement, please contact Magic via Electric Math.
-\begin{flushleft}
-\url{https://electricmath.dev/research/group-theory/akn-multiplication-bounds/}
-\end{flushleft}
+\clearpage
+\section{Two braid factors at arbitrary power-relator count}
+Write $R=YXYxyx$ and $T=T_n=x^nY^{n+1}$. A colored expression is a list of conjugates of $R^{\pm1}$ and $T^{\pm1}$. The counts $r(E),t(E)$ record the occurrences of each color; the signed sums $a,b$ also use the signs of those occurrences. The exponent vector of its product is
+\[
+             (e_x,e_y)=(a+nb,-a-(n+1)b).
+\]
+\begin{theorem}
+Let $n\ge3$. If $r(E)\le2$, the product of $E$ is never primitive in $F(x,y)$. There is no restriction on $t(E)$, the factor order, or the conjugating words.
+\end{theorem}
+
+\paragraph{Proof.}
+Pass to $C_n*C_{n+1}$ by imposing $x^n=y^{n+1}=1$. Every conjugate of $T$ vanishes. What remains is a product of at most two conjugates of $R$ or its inverse. The bridge obstruction of the preceding section says that its cyclic normal form is empty or has a forbidden syllable.
+
+Suppose the original word were primitive. Its exponent vector would be coprime. For $|a|\le2$, the Lean proof constructs primitive representatives with the required exponent vectors, including the boundary sign cases. The classification of primitive conjugacy classes in rank two determines the candidate up to conjugacy from its signed vector. In the appropriate orientation its quotient form is nonempty and free of forbidden syllables. Applying the same two-factor obstruction to the inverse expression handles the opposite orientation. This contradicts the normal-form test. The argument allowed $b$ to vary over all integers.
+
+\paragraph{Sharpness.}
+The explicit certificate for $y$ at $n=3$ has three $R$ and three $T$ factors. At $n=2$, another certificate for $y$ has two $R$ and three $T$ factors. Thus dropping the index to two or increasing the braid allowance to three admits a primitive word in the stated examples. An unrestricted expression for $y$ at $n=3$ costs six factors. The next result explains why that same count cannot occur as the first primitive row of a plain path.
+
+\clearpage
+\section{Seven factors on a path}
+Start with one factor in each presentation row. When a row is inverted, reverse its list and invert the factors. Conjugating a row conjugates its factors. Multiplying two rows concatenates their factor lists, so a reused subexpression contributes its occurrences again. These rules define the expression tracked along a path.
+
+\begin{theorem}
+For $n\ge3$, let $E$ be the tracked expression when a row first becomes primitive on a plain path from $AK(n)$. Then
+\[
+         r(E)\ge3,\qquad t(E)\ge3,\qquad r(E)+t(E)=|E|\ge7 .
+\]
+The count is in original-relator factors. The minimum number of multiplication moves proved for this event is four.
+\end{theorem}
+
+The two-$T$ theorem gives $t(E)\ge3$. The two-$R$ theorem gives $r(E)\ge3$. If $t(E)\ge4$, these bounds already add to seven. If $t(E)=3$, the earlier shared-word obstruction strengthens $r(E)$ to at least four. This explains the extra factor that would be missed by adding the two unrestricted minima alone.
+
+\paragraph{Exactly four multiplications.}
+The row bookkeeping retains the word $S_0$ that contains a single power factor before it is reused. Let $k_0$ count its braid factors. Reaching a candidate in the three-power-factor phase takes at least $k_0+3$ multiplications. Entering the next phase takes at least $k_0+4$. In particular, $k_0\ge2$ requires five or more moves of multiplication to the first primitive and at least one more to finish. The formal classification at four multiplications leaves the following representations:
+\begin{center}
+\begin{tabular}{@{}clll@{}}
+\toprule
+Form & Shared word & Outer description & Expanded counts $(R,T)$\\
+\midrule
+$W_{34}$ & $T$ & three $R$, four $T$ & $(3,4)$\\
+$W_{35}$ & $T$ & three $R$, five $T$ & $(3,5)$\\
+$W_{43}$ & $S_0$ & one $R$, three $S_0$ & $(4,3)$\\
+$W_{53}$ & $S_0$ & two $R$, three $S_0$ & $(5,3)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the last two rows $S_0$ contains one $R$ and one $T$. Each occurrence permits conjugation and either sign, while all three share the same underlying word. The hypothetical forms with $(1,4)$ and $(2,5)$ are excluded by the two-$R$ theorem.
+
+\clearpage
+\section{Which generator could occur first?}
+A primitive word can be considerably longer than one letter. The special targets $x,y$ and their inverses impose additional restrictions on the four forms. Conjugating a target preserves both exponent sums and primitivity, so the same restrictions apply to all its conjugates.
+
+The signed braid sum can be recovered from the exponent vector:
+\[
+                   a=e_x+n(e_x+e_y).
+\]
+If the target is conjugate to $x^{\pm1}$ then $|a|=n+1$. For $y^{\pm1}$ we have $|a|=n$. Also $e_x+e_y=-b$, where $b$ has the parity of the total number of power factors.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Form & Target $x^{\pm1}$ & Target $y^{\pm1}$\\
+\midrule
+$W_{34}$ & excluded for $n\ge3$ & excluded for $n\ge3$\\
+$W_{35}$ & excluded for $n\ge3$ & excluded for $n\ge4$\\
+$W_{43}$ & excluded for $n\ge3$ & excluded for $n\ge3$\\
+$W_{53}$ & excluded for $n\ge3$ & excluded for $n\ge4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For example, $W_{34}$ has four power factors. Its exponent sum $e_x+e_y$ is even, whereas each generator target has sum $1$ or $-1$. For $W_{35}$, three braid factors give $|a|\le3$, which rules out $x^{\pm1}$ even at $n=3$. The shared-word forms have correlated signs, and the Lean proof checks those constraints separately.
+
+\begin{corollary}
+If the first primitive row is conjugate to $x^{\pm1}$, at least five multiplication moves have been used for every $n\ge3$. The same holds for a first row conjugate to $y^{\pm1}$ when $n\ge4$.
+\end{corollary}
+
+For $AK(3)$ the remaining generator target is the conjugacy class of $y$ or $y^{-1}$ in the $W_{35}$ and $W_{53}$ cases. Other primitive targets remain possible in the classification. The five-multiplication lower bound for full trivialization from the earlier sections continues to apply for every $n\ge3$.
+
+\clearpage
+\section{A sawtooth bound in the free product}
+Take the cyclically reduced image of the product of $E$ in $C_n*C_{n+1}$. Give an $x$-syllable $x^j$, $1\le j<n$, weight $n-2j$, and give each $y$-syllable weight zero. Denote the sum by $\phi_X$. The $x$ weight changes sign under inversion because the inverse exponent is $n-j$:
+\[
+                     n-2(n-j)=-(n-2j).
+\]
+When multiplying reduced words, adjacent syllables may cancel or merge. The defect estimate in the Lean module bounds the resulting change in the sum. This is a split quasimorphism calculation in the sense of Rolli.
+
+\begin{theorem}
+For $n\ge3$ and every colored expression $E$,
+\[
+ |\phi_X(\operatorname{cycred}(\rho_n(\operatorname{eval} E)))|
+                    \ \le\ (3n-2)\,r(E).
+\]
+If $\operatorname{eval}E$ is conjugate to a word $v$ in the formal positive-block class, then
+\[
+                   (n-2)e_x(v)\le(3n-2)\,r(E).
+\]
+\end{theorem}
+
+The block class is generated from $xY^2$ by prepending $xY$ and by concatenating class members. For these words the cyclic syllable sum can be read off from $e_x(v)$. Thus the second inequality applies under a specific hypothesis on the target. At $n=3$ and $r(E)=3$ it gives $e_x(v)\le21$. Since $nb=e_x(v)-a$ and $|a|\le r(E)$, it also bounds $|b|$, the signed power sum, for these targets. Opposite signs can cancel in $b$, so the number of power factors can still be unbounded.
+
+The finite checks included 480 coprime Christoffel witnesses over $3\le n\le12$ and $0\le b\le15$, using one orientation when $b=0$. The free-group primitivity test, quotient normal-form test and sawtooth formula all agreed. Among 688 two-$R$ and 17,592 three-$R$ bridge products at $n=3,4,5,6$, none violated its sawtooth bound. The three-$R$ sample had five nonempty forms without forbidden syllables at $n=3$ and none at the other tested indices.
+
+\clearpage
+\section{A bounded four-multiplication check on AK(3)}
+For each of the four forms we tested one family of four legal row multiplications. At each multiplication the donor was used with either sign and conjugated by any freely reduced word of length at most two. There are seventeen such words, including the identity. Restoring the donor after the multiplication uses only conjugations and inversions. Every generated expression was checked for its stated unsigned factor counts before its word was tested.
+
+There were $2^4\cdot17^4=1{,}336{,}336$ evaluations per form. The two quotient columns count matches to the primitive conjugacy class specified by the exponent vector. The last column tests that conjugacy class directly in the free group.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Form & $C_2*C_3$ & $C_3*C_4$ & Both & Primitive in $F_2$\\\midrule
+$W_{34}$ &641&0&0&0\\
+$W_{35}$ &210&1,122&0&0\\
+$W_{43}$ &0&0&0&0\\
+$W_{53}$ &986&234&1&0\\\bottomrule
+\end{tabular}
+\end{center}
+The $C_2*C_3$ map sends $x$ to $ac^2$ and $y$ to $c^2a$, with $a^2=c^3=1$. The $C_3*C_4$ map sends $x,y$ to the standard generators of the two factors. One $W_{53}$ word matched the candidate in both images. Its cyclically reduced free word failed the direct conjugacy test. None of the 5,345,344 evaluations produced a primitive endpoint. These are counts of evaluations; different inputs can produce the same word. Longer conjugators and other ways to arrange the four moves remain open.
+
+\paragraph{Verification and sources.} Lean 4.29.1 checked the universal statements. The native counts are separate finite computations. Electric 2.21.1 checked five individual words from the original investigation. The public research notes include the Lean sources, verification record and bounds for each finite test.
+\begin{itemize}
+\item \href{https://electricmath.dev/research/group-theory/akn-four-multiplications/}{Project note and numerical evidence}
+\item C. Kassel and C. Reutenauer. \emph{Sturmian morphisms, the braid group $B_4$, Christoffel words and bases of $F_2$}. \href{https://arxiv.org/abs/math/0507219v1}{Preprint}
+\item P. Rolli. \emph{Split quasicocycles}. \href{https://arxiv.org/abs/1305.0095}{Preprint}
+\end{itemize}
 \end{document}

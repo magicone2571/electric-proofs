@@ -34,12 +34,16 @@ The December 3 additions include [60 trivial-group certificates](GroupTheory/Tri
 
 [HelperPowerBounds.lean](GroupTheory/HelperPowerBounds.lean) checks how the cost of erasing a power grows with its exponent and the number of available helpers. The recurrence bound is one part of the Miller–Schupp distance project.
 
-## The two-T bound and three-T identities
+## First primitive rows in the Akbulut–Kirby family
 
 For every Akbulut–Kirby presentation AK(n) with n ≥ 3, the first primitive row on a plain path carries at least three occurrences of the power relator in its derivation. The proof uses the signed relative quadratic theorem, the restrictions on zero through two factors, and a count along the allowed moves.
 
 Three occurrences also suffice in free-group identities for x and y. At that count, both possible path forms reuse a one-T word three times. A new proof excludes every primitive target if this word contains zero braid factors. For every n ≥ 3 a plain path needs at least four multiplication moves to reach its first primitive row and at least five to reach (x, y). The case with one or more braid factors in the shared word remains open.
 
+At any power-factor count, two braid factors cannot produce a primitive word when n ≥ 3. Along a plain path the first primitive row has at least seven original-relator factors in its derivation. If it first appears at four multiplications, its word must admit one of four forms. The signed sawtooth bound and generator exclusions are in the same module.
+
+- [Two-braid obstruction, four-multiplication classification and sawtooth bound](GroupTheory/AKnTwoRObstructionAndFourMul.lean)
+- [First primitive rows and multiplication bounds (PDF)](https://electricmath.dev/evidence/akn-multiplication-bounds.pdf)
 - [Signed relative quadratic equation](GroupTheory/TheoremQUnconditional.lean)
 - [Restrictions on zero, one and two factors](GroupTheory/TheoremBAllN.lean)
 - [First primitive row on an Andrews–Curtis path](GroupTheory/AKnTwoTAllN.lean)
