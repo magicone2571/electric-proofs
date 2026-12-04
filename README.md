@@ -48,6 +48,15 @@ Three occurrences also suffice in free-group identities for x and y. At that cou
 - [Paper source (LaTeX)](Papers/AKMultiplicationBounds.tex)
 - [How to reproduce the AK checks](CHECKS.md#ak-family-proofs)
 
+## Short identities between moves
+
+Lean checks 1,406 shortenings with left sides of at most six moves. It also checks eight two-move identities and 25 three-move identities. Both sides of each identity end at the same ordered pair for every input. The size of the search that produced these lists is a separate computational result.
+
+- [Short identities and kernel proofs](GroupTheory/MarkedLawSeed.lean)
+- [Free-group substitution checker](GroupTheory/UniversalRewrites.lean)
+
+To check these lists in this repository, run `lake build MarkedLawSeed`, then `lake env leanchecker MarkedLawSeed`.
+
 ## Build and check
 
 Install Elan, then run the commands below from the project root. The manifest pins Lean 4.29.1, mathlib, and the public project that supplies SAIR’s move definitions. [Elan instructions](https://lean-lang.org/install/)
