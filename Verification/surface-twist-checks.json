@@ -1,0 +1,17 @@
+{
+  "quantity": "Change in the number of twisted faces under a local move",
+  "predicted_changes": {
+    "T": 0,
+    "U": "1 + number of untwisted faces with odd visits − number of twisted faces with odd visits"
+  },
+  "october_checks": {
+    "T": 1212,
+    "U": 1188
+  },
+  "november_checks_with_second_evaluator": {
+    "T": 238,
+    "U": 6405
+  },
+  "mismatches_reported": 0,
+  "status": "These measurements predate the December 2026 Lean formalization of the local move and parity rules."
+}

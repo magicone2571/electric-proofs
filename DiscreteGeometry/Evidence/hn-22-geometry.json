@@ -1,0 +1,1 @@
+{"status":"ok","label":"computed","guarantee":"exact_computation","distinct_vertices_checked":22,"unit_distance_check":{"all_passed":true,"checked":231,"dimension":2,"edges":58,"exact_fallbacks":17,"exact_pairs":58,"failed":0,"failed_edges":0,"failed_nonedges":0,"nonedges":173,"passed":231,"precision_bits":512,"screened":173,"total":231,"unique_polynomials":6,"vertices":22}}

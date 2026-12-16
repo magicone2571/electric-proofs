@@ -1,0 +1,22 @@
+{
+  "presentation": "AK(3) = <x, y | xyx = yxy, x^3 = y^4>",
+  "quantity": "Maximum combined length of the two freely reduced relators along a plain trivialization",
+  "conclusion": "At least 34 letters, if a plain trivialization exists.",
+  "cap_33": {
+    "cap": 33,
+    "status": "EXACT_CLOSED_SEPARATED",
+    "complete": true,
+    "hit_xy": false,
+    "torus16_core_orbits": 1858329806,
+    "mult_layers": 203
+  },
+  "cap_33_seed": "The seed is connected to AK(3) with peak length 22.",
+  "smaller_comparison": {
+    "cap": 28,
+    "classes": 69541172,
+    "basis_reached": false,
+    "implied_floor": 29
+  },
+  "audit": "The case analysis was inspected and 19 differential tests at caps 8 through 14 agreed. Neither full production run was independently repeated.",
+  "provenance": "Aggregate fields transcribed from the archived run summaries. The two implementations use different state representations."
+}

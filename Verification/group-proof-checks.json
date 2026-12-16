@@ -1,0 +1,50 @@
+{
+  "reviewed": "2026-12-13",
+  "toolchain": "Lean 4.29.1",
+  "mathlib": "5e932f97dd25535344f80f9dd8da3aab83df0fe6",
+  "scope": "The tower proof takes the build inequalities as inputs. SplitWindow checks the peak arithmetic. The tilted formula has a fixed contribution of 128 in its definition. The torus file proves exact annular counts and disk lower bounds.",
+  "files": {
+    "FL22DyadicChain.lean": {
+      "sha256": "bbe9ec529ddb13fb25b2a97e603d7989bd9fe0daf2ccfbf39155e10abccccdc8",
+      "checked_declarations": [
+        "ATilt_formula",
+        "ATilt_counterexample_neg1026",
+        "ATilt_minimum_all_k"
+      ],
+      "strict_exit": 0,
+      "kernel_exit": 0
+    },
+    "MS45TowerBound.lean": {
+      "sha256": "2806adc948c2b967be2c948bfa6825b92d482de745e1fbfeec9fc5e545fb92f3",
+      "checked_declarations": [
+        "ms45_checkpoint101_finish_shears_invs",
+        "ms45_checkpoint101_total",
+        "ms45_tower_finish_bound",
+        "ms45_tower_total"
+      ],
+      "strict_exit": 0,
+      "kernel_exit": 0
+    },
+    "SplitWindow.lean": {
+      "sha256": "6fbcd6a5b97939ac8450ac58e27ba067a8ddf844b513bfab0a064cc94966c6ec",
+      "checked_declarations": [
+        "cand1_le_H_iff",
+        "cand2_le_H_iff",
+        "k16_q64_unique_m"
+      ],
+      "strict_exit": 0,
+      "kernel_exit": 0
+    },
+    "TorusAreaCert.lean": {
+      "sha256": "b62bc0657868a033f7326d04c19ac775f14aca74c0f01d9768c2e36fac3895f0",
+      "checked_declarations": [
+        "annular_exact_area",
+        "disk_lower_bound_y",
+        "disk_lower_bound_x"
+      ],
+      "strict_exit": 0,
+      "kernel_exit": 0
+    }
+  },
+  "check": "Use the public Electric proofs project at ff0ab54dc0054d57496ef26e94254233f1f6e52d with dependencies built. Put the sources in one directory. From the project, run lake env lean --root=. -DautoImplicit=false -DwarningAsError=true -o NAME.olean NAME.lean and lake env leanchecker NAME with the output directory on LEAN_PATH. Replace NAME with the filename without the extension. Only TorusAreaCert needs Mathlib. The other three modules use Lean core."
+}

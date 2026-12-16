@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-12",
+  "compiler": "Lean 4.29.1",
+  "mathlib": "5e932f97dd25535344f80f9dd8da3aab83df0fe6",
+  "options": [
+    "-DautoImplicit=false",
+    "-DwarningAsError=true"
+  ],
+  "files": {
+    "BlockChoice.lean": {
+      "sha256": "9e32aa4a2b5b2ec381e32a1c8fb7d62f8ea64250de7ca8ffeae109a824e96607",
+      "declarations": [
+        "dyadicChoice"
+      ],
+      "compiler_exit": 0,
+      "kernel_checker_exit": 0
+    },
+    "SnakeCore.lean": {
+      "sha256": "ee454f453501dbeee2233a22e90f60cde18563f7392185aa322c50a19bb28532",
+      "declarations": [],
+      "compiler_exit": 0,
+      "kernel_checker_exit": 0
+    },
+    "SnakeEdits.lean": {
+      "sha256": "8d76dcfefb5afb964fb83beeb5bae1a61fbb0b7c182ec0a1389ed1eec97d0f07",
+      "declarations": [
+        "snake_5852",
+        "snake_5854",
+        "snake_5856",
+        "snake_5858"
+      ],
+      "compiler_exit": 0,
+      "kernel_checker_exit": 0
+    },
+    "ClassBoundary.lean": {
+      "sha256": "0010923656de6241ad401b1b1d82ac3c056465e8e4f8d02798f840f1f5833afc",
+      "declarations": [
+        "boundary",
+        "otherBoundary",
+        "twist"
+      ],
+      "compiler_exit": 0,
+      "kernel_checker_exit": 0
+    },
+    "TorusFactors.lean": {
+      "sha256": "5ca4a6f21f989b071b1e64856191ced21cc1d58c4de60be1f3a060b3b66f5f9a",
+      "declarations": [
+        "torus_factors"
+      ],
+      "compiler_exit": 0,
+      "kernel_checker_exit": 0
+    },
+    "StablePowerLogN.lean": {
+      "sha256": "2aa55454e406cfdcebb557c76edeff5994587d94f4465f2039efd5ead373f487",
+      "declarations": [
+        "shear_logN_upper_bound",
+        "shear_exact_theta_logN"
+      ],
+      "compiler_exit": 0,
+      "kernel_checker_exit": 0
+    }
+  },
+  "check": "Use the public Electric proofs checkout at ff0ab54dc0054d57496ef26e94254233f1f6e52d. Run lake build first. In the project root, compile each file with lake env lean -DautoImplicit=false -DwarningAsError=true -o NAME.olean NAME.lean and run lake env leanchecker NAME with the output directory on LEAN_PATH. The project already provides SnakeCore. StablePowerLogN uses the public module names and includes the logarithmic construction only.",
+  "scope": "SnakeEdits covers four November intermediate paths. See cube-proof-checks.json for the later December constructions. BlockChoice checks arithmetic from a supplied count and has no route definitions. The archived parity theorem uses the same name in a separate module.",
+  "archived_route_check": {
+    "date": "2026-12-13",
+    "module": "ParityBound",
+    "sha256": "593b38e2dbf0eae1b6d9e74fefd161c92eb446c5fea4a93ea0d8298076a8587b",
+    "theorem": "CompositeReview.dyadicChoice",
+    "source": "Archive only. The complete proof uses Ext.MSPlainComposite.",
+    "scope": "For n ≥ 3, h = floor((n−1)/2), this checks the endpoint, move legality and parity bound. The separately supplied BlockChoice.lean proves the arithmetic implication only.",
+    "strict_exit": 0,
+    "kernel_exit": 0
+  }
+}

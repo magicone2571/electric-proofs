@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-03",
+  "toolchain": "Lean 4.29.1",
+  "archive_modules_checked": 47,
+  "archive_modules_passed": 47,
+  "options": [
+    "-DautoImplicit=false",
+    "-DwarningAsError=true"
+  ],
+  "checks": "Second build from the archived sources, source word scan, axiom inspection and leanchecker. Kernel checks apply to the stated Lean theorems.",
+  "scope": "Module hashes below identify the three archived originals. The public short-identity checker is a separate extract. The Miller–Schupp theorem inspection file requires the two corresponding archived modules.",
+  "modules": {
+    "Ext.MarkedLawsIrreducible": {
+      "sha256": "526299b462033eb10bc4f91db141ef17dc0bc6eeaa0cf954d5e3f6e348d3c737",
+      "theorem_declarations_reported": 265,
+      "strict_compile_exit": 0,
+      "leanchecker_exit": 0,
+      "axioms_seen": [
+        "Classical.choice",
+        "propext",
+        "Quot.sound"
+      ],
+      "additional_axiom_declarations": 0,
+      "selected_theorems": [
+        "universal_law_symRowSwap",
+        "universal_law_symXYSwap",
+        "universal_law_symXInv",
+        "universal_law_symYInv",
+        "universal_law_invTape",
+        "exhaustive_short_basis_sound",
+        "eq2_and_eq3_sound"
+      ]
+    },
+    "Ext.MSPlainComposite": {
+      "sha256": "9c6e4d9d669c5380e09feecd370a9a6e61c722c44bb7fe0a86be93b8f55a77f0",
+      "theorem_declarations_reported": 370,
+      "strict_compile_exit": 0,
+      "leanchecker_exit": 0,
+      "axioms_seen": [
+        "Classical.choice",
+        "propext",
+        "Quot.sound"
+      ],
+      "additional_axiom_declarations": 0,
+      "selected_theorems": [
+        "MS10_composite_exact",
+        "MS10_composite_h_ge_2",
+        "MS10_reachable_and_sqrt_bound"
+      ]
+    },
+    "Ext.MSLinearStableTower": {
+      "sha256": "04f78e8713a160eb8bbe0fd64a27094e9fb285343a029cfd1677489cc740d392",
+      "theorem_declarations_reported": 419,
+      "strict_compile_exit": 0,
+      "leanchecker_exit": 0,
+      "axioms_seen": [
+        "Classical.choice",
+        "propext",
+        "Quot.sound"
+      ],
+      "additional_axiom_declarations": 0,
+      "selected_theorems": [
+        "baseMS_linear_stable_exact",
+        "baseMS_sac_r8_v1_n7_to_n11",
+        "standardMS_linear_stable_ge7",
+        "MS1_to_6_small_linear",
+        "MS_linear_stable_all_n"
+      ]
+    }
+  },
+  "inspection": "Use MsFamilyTheorems.lean with Ext.MSPlainComposite and Ext.MSLinearStableTower available on LEAN_PATH. The command leanchecker MsFamilyTheorems uses the module name without the suffix. The file inspects the archived theorems and cannot reproduce them on its own."
+}

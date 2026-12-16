@@ -1,0 +1,1 @@
+{"proof_file":"hn-117.lrat.zst","uncompressed_lrat_sha256":"c86820392d45f56d68c226b64876e8da3619a587548f81049b4c060f7f1f0445","uncompressed_bytes":30537056,"compressed_sha256":"b24b2d1332dcd42586d29cff553edf8f1f0a2d9e76da0d97f4d6cc86fdd00de9","compressed_bytes":7511305,"added_steps":132697,"leaves":10,"decompress":"zstd -d hn-117.lrat.zst"}

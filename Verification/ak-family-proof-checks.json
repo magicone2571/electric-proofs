@@ -1,0 +1,186 @@
+{
+  "date": "2026-12-03",
+  "lean_version": "4.29.1",
+  "mathlib_commit": "5e932f97dd25535344f80f9dd8da3aab83df0fe6",
+  "public_proof_commit": "00ea3e1bff18771be679a8e62e5c4116ea34e700",
+  "reproduction": "https://github.com/magicone2571/electric-proofs/blob/00ea3e1bff18771be679a8e62e5c4116ea34e700/CHECKS.md#ak-family-proofs",
+  "archive_second_build": [
+    {
+      "module": "Dec01.TheoremQUnconditional",
+      "source_sha256": "60388842d2138df7e0134035c9c184f60d6621b8a451ccab26afea15ee23779e",
+      "strict_build": "passed",
+      "kernel_recheck": "passed"
+    },
+    {
+      "module": "Dec01.TheoremBAllN",
+      "source_sha256": "56ab7ca59ddac12be1045edf334c82c89ce925819a6f61e8b0c9035e7c05591b",
+      "strict_build": "passed",
+      "kernel_recheck": "passed"
+    },
+    {
+      "module": "Dec01.AKnTwoTAllN",
+      "source_sha256": "3ea683fa078a32fbff1aa2a05a3d63ce826d1fd4a4bdbfc29dca4704f8a8a8cf",
+      "strict_build": "passed",
+      "kernel_recheck": "passed"
+    },
+    {
+      "module": "Dec01.AKnThreeTAnalysis",
+      "source_sha256": "6a6ded71142224b1527fc1f88963949868d92f77eebd5dc3fe756a413588b585",
+      "strict_build": "passed",
+      "kernel_recheck": "passed"
+    }
+  ],
+  "public_sources": [
+    {
+      "module": "AKOneT",
+      "url": "https://github.com/magicone2571/electric-proofs/blob/00ea3e1bff18771be679a8e62e5c4116ea34e700/GroupTheory/AKOneT.lean",
+      "sha256": "5fcb30cc495af58ff84095e68a90b91842d4545f3a16f0ce0bd3e1977a29d43a",
+      "strict_build": "passed",
+      "kernel_recheck": "passed"
+    },
+    {
+      "module": "TheoremQUnconditional",
+      "url": "https://github.com/magicone2571/electric-proofs/blob/00ea3e1bff18771be679a8e62e5c4116ea34e700/GroupTheory/TheoremQUnconditional.lean",
+      "sha256": "62128f426d6fdee4277889a5a67ea5fcb07cb489905c4825e5d4ade6f496f600",
+      "strict_build": "passed",
+      "kernel_recheck": "passed"
+    },
+    {
+      "module": "TheoremBAllN",
+      "url": "https://github.com/magicone2571/electric-proofs/blob/00ea3e1bff18771be679a8e62e5c4116ea34e700/GroupTheory/TheoremBAllN.lean",
+      "sha256": "2dc9697dc14eb8d3ccfbae316c669e77b0338d85bd8f31c5e5a3d4d5f0755ecb",
+      "strict_build": "passed",
+      "kernel_recheck": "passed"
+    },
+    {
+      "module": "AKnTwoTAllN",
+      "url": "https://github.com/magicone2571/electric-proofs/blob/00ea3e1bff18771be679a8e62e5c4116ea34e700/GroupTheory/AKnTwoTAllN.lean",
+      "sha256": "0a19532896ef2bd4881e40be96c58380e24ed4d07e046b3e590048c4d2367def",
+      "strict_build": "passed",
+      "kernel_recheck": "passed"
+    },
+    {
+      "module": "AKnThreeTAnalysis",
+      "url": "https://github.com/magicone2571/electric-proofs/blob/00ea3e1bff18771be679a8e62e5c4116ea34e700/GroupTheory/AKnThreeTAnalysis.lean",
+      "sha256": "5b0b83c8cb334df42ea4e856ff39ba38387d6e6acc618868ff3d050b3e969a25",
+      "strict_build": "passed",
+      "kernel_recheck": "passed"
+    }
+  ],
+  "public_theorem_axioms": {
+    "TheoremQUnconditional.theoremQ_signed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TheoremQUnconditional.theoremQ_unconditional": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TheoremQUnconditional.no_Tn_solution_unconditional": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TheoremBAllN.theoremB0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TheoremBAllN.theoremB1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TheoremBAllN.theoremB2_all_n": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AKnTwoTAllN.akn_ac_path_first_primitive_all_n": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AKnTwoTAllN.ac00399_first_primitive_ge_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AKnTwoTAllN.ak41_nonfirst_two_T_counterexample_all_n": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AKnThreeTAnalysis.three_T_certY_exact_all_n": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AKnThreeTAnalysis.three_T_certX_exact_all_n": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AKnThreeTAnalysis.no_pure_B3_three_T_obstruction": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AKnThreeTAnalysis.pareto_optimality_certY": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AKnThreeTAnalysis.pareto_optimality_certX": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AKnThreeTAnalysis.three_T_factor_separation_gy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AKnThreeTAnalysis.three_T_factor_separation_gx": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AKnThreeTAnalysis.three_T_k0_zero_excludes_generators": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "publication_notes": "The public files use public module imports. The public three-T module also names the homomorphic-image consequence of its two generator identities. The small extra exponent-sum lemma in the public Theorem B module is proved from the definition.",
+  "independent_finite_checks": {
+    "method": "C++ free-word reduction and same-sign rotation checks",
+    "identities_n_1_through_50": {
+      "certY_nR_plus_3T_eq_y": 50,
+      "certX_nPlus1R_plus_3T_eq_x": 50,
+      "two_T_nonfirst_counterexample_eq_YX": 50
+    },
+    "same_sign_zero_braid_factor_rotation_scan": [
+      {
+        "n": 3,
+        "triples_tested": 3136,
+        "same_sign_christoffel_hits": 0
+      },
+      {
+        "n": 4,
+        "triples_tested": 5184,
+        "same_sign_christoffel_hits": 0
+      },
+      {
+        "n": 5,
+        "triples_tested": 7744,
+        "same_sign_christoffel_hits": 0
+      },
+      {
+        "n": 6,
+        "triples_tested": 10816,
+        "same_sign_christoffel_hits": 0
+      }
+    ],
+    "scope": "The rotation scan covers the stated same-sign cases in the free product C₂ ∗ C₃. It does not decide the general primitive-target question."
+  }
+}

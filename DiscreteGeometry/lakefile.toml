@@ -1,0 +1,8 @@
+name = "HNCert"
+version = "0.1.0"
+defaultTargets = ["HNCert"]
+
+[[lean_lib]]
+name = "HNCert"
+globs = ["HNCert", "HNCert.Ring", "HNCert.Coloring", "HNCert.Girth6", "HNCert.Fractional", "HNCert.Certs", "HNCert.Certs.*"]
+moreLeanArgs = ["-j", "1"]

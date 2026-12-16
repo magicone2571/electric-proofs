@@ -1,0 +1,37 @@
+{
+  "snapshot": "2026-11-30",
+  "presentations_unsolved_on_both_boards": 2672,
+  "initial_families": 1155,
+  "replayed_bridges": 631,
+  "clusters_before_final_merge": 934,
+  "clusters_after_final_merge": 933,
+  "direct_Lean_proofs": {
+    "original_presentations": 381,
+    "original_clusters": 359,
+    "additional_presentations": 243,
+    "additional_disjoint_clusters": 243,
+    "distinct_presentations": 624
+  },
+  "coverage": {
+    "clusters_before_final_merge": 602,
+    "clusters_after_final_merge": 601,
+    "board_entries_in_final_clusters": 2273
+  },
+  "basis": "Two calculations agreed on the initial family partition. Lean certifies group triviality for the precise pairs. Transferring results to catalogue entries uses separate equivalences and replay.",
+  "graph": {
+    "extra_AK_vertices": 8,
+    "flagged_links": 233,
+    "different_edges": 230
+  },
+  "theorem_inputs": {
+    "literal_match": 562,
+    "transformed_representative": 61,
+    "different_start_same_AK4_cluster": 1
+  },
+  "equivalence_links_by_round": {
+    "7": 40,
+    "8": 167,
+    "9": 22,
+    "10": 1
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "reviewed": "2026-12-13",
+  "toolchain": "Lean 4.29.1",
+  "mathlib": "5e932f97dd25535344f80f9dd8da3aab83df0fe6",
+  "scope": "Eight December witnesses and the 223-component snakepit were compiled strictly and kernel checked. The 2,932-edge coil has a separate earlier Lean proof. Each witness establishes a lower bound.",
+  "files": {
+    "Q9Snakepit223.lean": {
+      "sha256": "c1d0744dd959f96d7e062934ea25ad0e7903bdab2757850fb3bbd6c2cbddd2f8",
+      "theorem": "Q9Snakepit223.q9_snakepit_223_verified",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "strict_exit": 0,
+      "kernel_exit": 0
+    },
+    "Q12Snake1482.lean": {
+      "sha256": "be40ac7095c15822d60d17b1c8dbcd33001772bd0f39a04e257d53c088527e61",
+      "theorem": "Q12Snake1482.q12_1482_verified",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "strict_exit": 0,
+      "kernel_exit": 0
+    },
+    "Q13SymCoil2928.lean": {
+      "sha256": "f6055c16fc5f1f00d6704930da40571a6e76a435e32d1790424caf8d1b01be58",
+      "theorem": "Q13SymCoil2928.q13_2928_verified",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "strict_exit": 0,
+      "kernel_exit": 0
+    },
+    "Q14Snake5866.lean": {
+      "sha256": "97692426d2d9e1b4ec8e06e0ea66fc2d763746645b801fd0a6b4779766e700f0",
+      "theorem": "Q14Snake5866.q14_5866_verified",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "strict_exit": 0,
+      "kernel_exit": 0
+    },
+    "Q14Coil5840.lean": {
+      "sha256": "087185b0be2e9ed5845f6aee677236f60f82f4e3fd2ff34673dfc699eb4b41ac",
+      "theorem": "Q14Coil5840.q14_5840_verified",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "strict_exit": 0,
+      "kernel_exit": 0
+    },
+    "Q14SymCoil5812.lean": {
+      "sha256": "f11d9b5d8c69f9df2277311410439b90f3fe8778273451517adcbc2521c62129",
+      "theorem": "Q14SymCoil5812.q14_5812_verified",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "strict_exit": 0,
+      "kernel_exit": 0
+    },
+    "Q15Snake11720.lean": {
+      "sha256": "351a5fa77c12f3a0a27894a40c2b889f614c36be155ceed00ac5741b609ae97f",
+      "theorem": "Q15Snake11720.q15_11720_verified",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "strict_exit": 0,
+      "kernel_exit": 0
+    },
+    "Q15Coil11686.lean": {
+      "sha256": "dd42eb08e828e856bd0413ddce4d66397bab88e82c6caf6048a3abf4ad78c847",
+      "theorem": "Q15Coil11686.q15_11686_verified",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "strict_exit": 0,
+      "kernel_exit": 0
+    },
+    "Q15SymCoil11652.lean": {
+      "sha256": "ee86eb108bd1e5413d33dd7e4b1fe93898e5052d6cf2e1ff5951418c11c37386",
+      "theorem": "Q15SymCoil11652.q15_11652_verified",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "strict_exit": 0,
+      "kernel_exit": 0
+    },
+    "SnakeCore.lean": {
+      "sha256": "ee454f453501dbeee2233a22e90f60cde18563f7392185aa322c50a19bb28532",
+      "role": "Existing soundness lemmas"
+    },
+    "Coil13.lean": {
+      "sha256": "981b78a59c0bc6b10107cee85bdf47fd0f1eeadd195a9a4eb2f3166fc7d9bb5d",
+      "role": "Earlier 2,932-edge coil. See coil-13-check.txt."
+    }
+  },
+  "check": "Use the public Electric proofs project at ff0ab54dc0054d57496ef26e94254233f1f6e52d with dependencies built. Put the sources in one directory. From the project, run lake env lean --root=. -DautoImplicit=false -DwarningAsError=true -o NAME.olean NAME.lean and lake env leanchecker NAME with the output directory on LEAN_PATH. Replace NAME with the filename without the extension. Compile SnakeCore first. No other proof here depends on a sibling except through SnakeCore."
+}

@@ -1,4 +1,47 @@
-# Verification record, 2 December 2026
+# Verification record
+
+## 16 December 2026
+
+The two projects have separate toolchains. Run each command from the stated directory. The earlier records below describe their original snapshots. For example, the 176-entry theorem still checks the original list. The new witness has its own theorem.
+
+- [Download map](Verification/DOWNLOADS.md) · 35 website names, 34 distinct files. Two aliases point to the same inspection file.
+- [Research index](Verification/NOTES.md) · December additions and revisions, with evidence labels.
+- [File digests](Verification/SHA256SUMS) · From the repository root run `sha256sum -c Verification/SHA256SUMS`. This checks file identity. Follow the build instructions below for mathematical verification.
+
+### Root project · Lean 4.29.1
+
+The root build uses `autoImplicit = false` and treats warnings as errors. Run `lake build` first. The following loop replays the 22 additional root modules with Lean’s kernel checker.
+
+```sh
+while read -r module; do
+  lake env leanchecker "$module" || exit 1
+done < Verification/ROOT-MODULES.txt
+```
+
+| Evidence | What the files establish |
+| --- | --- |
+| [Cube witnesses](Verification/cube-proof-checks.json) | Eight December paths or cycles and the Q9 snakepit. The ninth path or cycle in the table uses the original Coil13 proof. |
+| [Four intermediate snakes](DiscreteMathematics/Hypercubes/SnakeEdits.lean) | The four intermediate Q14 paths leading to 5,862 edges. The 5,866-edge construction is a separate certificate. |
+| [Stable power erasure](GroupTheory/StablePowerLogN.lean) | `Ext.StablePowerLogN.shear_exact_theta_logN` proves both the all-rank lower bound and a matching order of growth when rank can grow. |
+| [Tower, window, torus and dyadic checks](Verification/group-proof-checks.json) | The tower bound assumes the build inequalities. SplitWindow checks peak arithmetic. The torus result distinguishes an exact annular count from disk lower bounds. |
+| [Family checks](Verification/december-rechecks.json) | Cached conjugations, power relations, a torus factorization and block arithmetic have separate hypotheses. |
+| [Other root modules](Verification/ROOT-MODULES.txt) | ClassBoundary checks quotient identities. MSConjugation proves the need for an x-conjugation for n ≥ 2. ShortWordCount counts 92 candidates. |
+
+### Unit distances · Lean 4.36.0
+
+Follow the [geometry instructions](DiscreteGeometry/README.md) to build the eight certificate modules, including the seven-point spindle. In particular, the 12-point geometry and the 634-point drawing use separate interval calculations. A separate LRAT check supplies the 117-point lower bound. For 22 points Lean proves the fractional value, while the 22 deletion checks are separate computations.
+
+### Corrections and scope
+
+- **AK(3).** The [peak-length audit](Verification/ak3-length-floor.json) supports 34 letters. The earlier bound of 35 was withdrawn. The two corrected four-multiplication templates have factor counts (3,4) and (3,5). The full length enumeration has not been independently repeated.
+- **Folding.** Of the 1,203 improvements in the audit, 272 beat an earlier record and 931 shortened a record already held.
+- **Tilted cell count.** [FL22DyadicChain](GroupTheory/FL22DyadicChain.lean) gives the counterexample at k = −1,026 and the corrected expression. The definition includes a fixed contribution of 128.
+- **Miller–Schupp.** [MsFamilyTheorems](Inspection/MsFamilyTheorems.lean) requires `Ext.MSPlainComposite` and `Ext.MSLinearStableTower`. These archived dependencies are outside the public tree. The [archived check record](Verification/december-family-proof-checks.json) identifies their hashes. [BlockChoice](GroupTheory/BlockChoice.lean) proves an arithmetic implication only.
+- **Group certificates.** The 624 Lean certificates establish group triviality for individual presentations. The [census mapping](Verification/rank-two-census.json) covers 602 of 934 clusters before the final merge. The separate plain-text replay covers 381 examples.
+
+[Full correction history](https://electricmath.dev/research/computational-methods/research-corrections/)
+
+## Verification record, 2 December 2026
 
 The public modules compiled with Lean 4.29.1 and mathlib at `5e932f97dd25535344f80f9dd8da3aab83df0fe6`. The build uses `autoImplicit = false` and treats warnings as errors. The four new modules also passed standalone kernel replay with `leanchecker`. The archive proofs had previously been rebuilt in a separate AI-assisted review.
 

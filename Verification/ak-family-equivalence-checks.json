@@ -1,0 +1,53 @@
+{
+  "claim": "Each of the 197 starts has the same plain AC-triviality status as its assigned AK(n).",
+  "representatives": 40,
+  "additional_starts": 157,
+  "counts_by_AK_parameter": {
+    "3": 47,
+    "4": 34,
+    "5": 24,
+    "6": 27,
+    "7": 35,
+    "8": 10,
+    "9": 10,
+    "10": 10
+  },
+  "checked_properties": [
+    "Reachability of the standard presentation",
+    "Triviality of the presented group",
+    "Being a counterexample"
+  ],
+  "proof_modules": [
+    {
+      "module": "R7Theorems",
+      "source_sha256": "64bfb0ae4a287bdd3324fcbaa72c7eb86097047796b3562f31618138fc9003df",
+      "team_rebuild_date": "2026-12-02",
+      "strict_compiler_exit": 0,
+      "kernel_rechecker_exit": 0,
+      "axioms_seen": [
+        "Classical.choice",
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "R7All197",
+      "source_sha256": "03e9b4a87146b0e4322c72f614e6b712bbdf2209a55c1f2e64d177184ad38ac6",
+      "team_rebuild_date": "2026-12-02",
+      "strict_compiler_exit": 0,
+      "kernel_rechecker_exit": 0,
+      "axioms_seen": [
+        "Classical.choice",
+        "propext",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "scope": "The certificates combine changes of free basis and plain moves. These counts do not give a reduction of any AK(n) to the standard pair.",
+  "equivalence_links_by_round": {
+    "7": 40,
+    "8": 167,
+    "9": 22,
+    "10": 1
+  }
+}

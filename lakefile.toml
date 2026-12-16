@@ -19,12 +19,12 @@ roots = ["SnakeCore", "Coil13"]
 [[lean_lib]]
 name = "Hypercubes"
 srcDir = "DiscreteMathematics/Hypercubes"
-roots = ["Snake14", "Snakepits"]
+roots = ["Snake14", "Q12Snake1482", "Q13SymCoil2928", "Q14Coil5840", "Q14Snake5866", "Q14SymCoil5812", "Q15Coil11686", "Q15Snake11720", "Q15SymCoil11652", "Q9Snakepit223", "SnakeEdits", "Snakepits"]
 
 [[lean_lib]]
 name = "GroupResults"
 srcDir = "GroupTheory"
-roots = ["ACNaturality", "StablePowers", "MillerSchupp", "ShearDistance", "FibonacciBound", "RelativeQuadratic", "AKQuadraticCore", "TwoEvent", "MoveLaws", "UniversalRewrites", "MarkedLawSeed", "PrimitiveShort", "CommutatorBound", "TraceGuard", "QuotientBound", "MS5Conjugations", "TwoFamilies", "CommonBasis", "LinearDistance", "NoHelper", "OneHelper", "RankBalance", "ConjugationDistance", "MillerSchuppBoundary", "TrivialGroupCertificates", "MillerSchuppMultiplications", "TruncatedAlgebra", "ProtectedDoublingRelator", "HelperPowerBounds", "AKOneT", "TheoremQUnconditional", "TheoremBAllN", "AKnTwoTAllN", "AKnThreeTAnalysis", "AKnZnQuotient", "AKnZnFiniteChecks", "AKnZnBridgeObstruction", "AKnThreeTDualObstruction", "AKnTwoRObstructionAndFourMul", "Dec01.AK3FourMulFiniteChecks", "Dec01.AK4ZnFiniteChecks", "AKnCoatReductionAllN", "Dec01.AK4C2C3LeftChecks", "Dec01.AK4C2C3RightChecks", "AKnC2C3CoatReductionAllN", "AKnThreeRTrichotomy", "AKnThreeRAndW43Obstruction", "Dec01.AK4FourMulFiniteChecks", "AK4FiveMulLowerBound"]
+roots = ["ACNaturality", "StablePowers", "MillerSchupp", "ShearDistance", "FibonacciBound", "RelativeQuadratic", "AKQuadraticCore", "TwoEvent", "MoveLaws", "UniversalRewrites", "MarkedLawSeed", "PrimitiveShort", "CommutatorBound", "TraceGuard", "QuotientBound", "MS5Conjugations", "TwoFamilies", "CommonBasis", "LinearDistance", "NoHelper", "OneHelper", "RankBalance", "ConjugationDistance", "MillerSchuppBoundary", "TrivialGroupCertificates", "MillerSchuppMultiplications", "TruncatedAlgebra", "ProtectedDoublingRelator", "HelperPowerBounds", "AKOneT", "TheoremQUnconditional", "TheoremBAllN", "AKnTwoTAllN", "AKnThreeTAnalysis", "AKnZnQuotient", "AKnZnFiniteChecks", "AKnZnBridgeObstruction", "AKnThreeTDualObstruction", "AKnTwoRObstructionAndFourMul", "Dec01.AK3FourMulFiniteChecks", "Dec01.AK4ZnFiniteChecks", "AKnCoatReductionAllN", "Dec01.AK4C2C3LeftChecks", "Dec01.AK4C2C3RightChecks", "AKnC2C3CoatReductionAllN", "AKnThreeRTrichotomy", "AKnThreeRAndW43Obstruction", "Dec01.AK4FourMulFiniteChecks", "BlockChoice", "CachedConjugation", "ClassBoundary", "FL22DyadicChain", "MS45TowerBound", "MSConjugation", "PowerRelations", "ShortWordCount", "SplitWindow", "StablePowerLogN", "TorusAreaCert", "TorusFactors", "AK4FiveMulLowerBound"]
 
 [[require]]
 name = "ACStatement"

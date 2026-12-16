@@ -1,0 +1,51 @@
+{
+  "edit_lengths": [
+    {
+      "from": 5850,
+      "to": 5852,
+      "first_diff_pos": 1832,
+      "old_last_diff_pos": 2122,
+      "new_last_diff_pos": 2124
+    },
+    {
+      "from": 5852,
+      "to": 5854,
+      "first_diff_pos": 3736,
+      "old_last_diff_pos": 4026,
+      "new_last_diff_pos": 4028
+    },
+    {
+      "from": 5854,
+      "to": 5856,
+      "first_diff_pos": 4039,
+      "old_last_diff_pos": 4385,
+      "new_last_diff_pos": 4387
+    },
+    {
+      "from": 5856,
+      "to": 5858,
+      "first_diff_pos": 4273,
+      "old_last_diff_pos": 4385,
+      "new_last_diff_pos": 4387
+    },
+    {
+      "from": 5858,
+      "to": 5862,
+      "first_diff_pos": 1482,
+      "old_last_diff_pos": 1821,
+      "new_last_diff_pos": 1825
+    }
+  ],
+  "position_units": "Zero-based indices in the stored vertex lists.",
+  "q14_end_search": {
+    "date": "2026-11-20",
+    "vertices_rebuilt_at_each_end": 187,
+    "candidate_vertices_at_each_end": 314,
+    "original_vertex_count_in_each_window": 187,
+    "optimal_vertex_count_in_head_model": 187,
+    "optimal_vertex_count_in_tail_model": 187,
+    "scope": "Two separate integer programs with the rest of the path fixed. Time-limited experiments are excluded from this conclusion."
+  },
+  "intermediate_lean_file_sha256": "8d76dcfefb5afb964fb83beeb5bae1a61fbb0b7c182ec0a1389ed1eec97d0f07",
+  "rebuild": "Use the public SnakeCore module with Lean 4.29.1. Build SnakeCore, then run lake env lean SnakeEdits.lean. Each of the four snake theorems checks the vertex list and its length."
+}

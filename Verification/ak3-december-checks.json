@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-03",
+  "lean": "4.29.1",
+  "mathlib_commit": "5e932f97dd25535344f80f9dd8da3aab83df0fe6",
+  "modules": [
+    {
+      "file": "AKOneT.lean",
+      "sha256": "5fcb30cc495af58ff84095e68a90b91842d4545f3a16f0ce0bd3e1977a29d43a",
+      "source_module": "Dec01.Tier4ExtensionsAndBounds",
+      "source_sha256": "70cf7f58d25876c8d00b783fb6ce3428d886ea7df09d73f82eddcb7d1682a434",
+      "archive_kernel_recheck": "passed",
+      "public_file_strict_compile": "passed",
+      "public_file_kernel_recheck": "passed"
+    },
+    {
+      "file": "FakeSurfaceTwistParity.lean",
+      "sha256": "96ba57ea38df9063486c222e7c5d17cc35efaebc6858fdbd7a6d99bf275285b2",
+      "source_module": "Dec01.FakeSurfaceTwistParity",
+      "source_sha256": "f85149866988b38432c649b36dafcc3486d61d940150f6be5e9e6ef1a908c771",
+      "archive_kernel_recheck": "passed",
+      "public_file_strict_compile": "passed",
+      "public_file_kernel_recheck": "passed"
+    }
+  ],
+  "selected_theorem_axioms": {
+    "AKOneT.AK41_B1_necklace_obstruction_all_ge2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FakeSurfaceTwistParity.tauOfTwists_after_T": [
+      "propext"
+    ],
+    "FakeSurfaceTwistParity.tauAfterU_parity_flip": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FakeSurfaceTwistParity.chiSigma_eq_two_chiPoly_sub_tau": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "finite_checks": {
+    "lemma_o_range": "n = 2..20",
+    "lemma_o_products_checked": 394592,
+    "lemma_o_violations": 0,
+    "bleaf_range": "n = 3..100 (extended from 3..60, including n = 56)",
+    "bleaf_violations": 0,
+    "n2_control_hits": [
+      -5,
+      -1,
+      3
+    ]
+  },
+  "scope": "This record covers the earlier one-factor proof, the surface parity proof and the finite checks listed here. The later family-wide two-T proof and three-T identities have a separate verification record in ak-family-proof-checks.json.",
+  "reproduce": "With the pinned mathlib project, run lake env lean -DwarningAsError=true FILE.lean for each file."
+}

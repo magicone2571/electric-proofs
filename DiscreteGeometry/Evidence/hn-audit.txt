@@ -1,0 +1,11 @@
+[1/6] Compiled 4 C++20 tools cleanly in temp dir (10.4s)
+[2/6] Controls: CONTROL SUITE SUMMARY: 24/24 controls matched expected verdict. (16.9s)
+[3/6] Verified all 14 baseline seeds (0 floats, hn_verify PASS) (83.5s)
+[4/6] Building Lean 4.36.0 project offline in temp dir...
+[4b/6] Baseline baselines/moser_spindle_r2: 15 files SHA-256 ok, verify_core PASS, leanchecker PASS + #print axioms clean (6 public / 6 total theorems)
+[4b/6] Baseline baselines/Haugland_G21_r2: 15 files SHA-256 ok, verify_core PASS, leanchecker PASS + #print axioms clean (6 public / 6 total theorems)
+[4b/6] Baseline baselines/Haugstrup_G32_r3: 15 files SHA-256 ok, verify_core PASS, leanchecker PASS + #print axioms clean (5 public / 5 total theorems)
+[5a/6] K4free_MMoser15_r3 PASS (15 files, chi=5, chi_f=53/14, leanchecker PASS + #print axioms clean (10 public / 10 total theorems)) (410.9s)
+[5b/6] Girth6_McGee654_r2 PASS (15 files, girth=6, chi=4, chi_f approx. in [2563/1011, 2.675863], leanchecker PASS + #print axioms clean (6 public / 25 total theorems)) (542.5s)
+[5c/6] K4free_G220_r3 PASS (17 files, chi=6, chi_f approx. in [8477/2006, 4.822544], 7.126 GiB LRAT verified, leanchecker PASS + #print axioms clean (6 public / 6 total theorems)) (1181.9s)
+[6/6] ALL VERIFICATION CHECKS PASSED in 1181.9s

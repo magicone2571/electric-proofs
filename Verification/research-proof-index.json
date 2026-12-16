@@ -1,0 +1,152 @@
+{
+  "checked": "2026-12-12",
+  "toolchain": "Lean 4.29.1",
+  "scope": "Selected declarations in the independently rebuilt sources. Each listed module has strict compiler and kernel checker exit code 0. Hashes identify the source snapshots. The checks do not cover numerical searches or transfer claims outside the displayed hypotheses.",
+  "modules": {
+    "Dec01.AC10099Obstructions": {
+      "sha256": "a25bbd99a600fdd1e159118a10e937ec490253feefc624cf0049ce09e0e434fc",
+      "declarations": [
+        "B2_no_row0Protected_Pk_to_T",
+        "ac10099_three_mul_barrier",
+        "B4_PRp_three_mul_barrier"
+      ]
+    },
+    "Dec01.Tier4ExtensionsAndBounds": {
+      "sha256": "70cf7f58d25876c8d00b783fb6ce3428d886ea7df09d73f82eddcb7d1682a434",
+      "declarations": [
+        "q32_no_int_solution_R1_and_R2"
+      ]
+    },
+    "Dec01.PowerAndLadderTheorems": {
+      "sha256": "ac137ab28725f01e5bcf65669218acb40d8b5d8c18524ab1a474ba580db1309d",
+      "declarations": [
+        "B8_corridor_reentry_characterization",
+        "B8_n3_classification_and_power16_defects",
+        "S1_reused_helper_tail_valid",
+        "S4_general_terminal_power_erasure",
+        "S3_donor_halving_and_cache"
+      ]
+    },
+    "Dec01.ParametricFamilyLaws": {
+      "sha256": "6141ca5f84af601db32bd3c8223cb0df8097b050cdf47e954bc90773a517db5d",
+      "declarations": [
+        "FL10_cf04_common_basis",
+        "FL10_cf04_basis_generates",
+        "FL11a_canonical_switch_exit",
+        "FL12_terminal_law",
+        "FL12_k16_q64_h8_229"
+      ]
+    },
+    "Dec01.RelativeBoundsAndSubgroups": {
+      "sha256": "6f7736410c8b057a36d36b15ca710624e7729028492e3c02f3573702807cd2d7",
+      "declarations": [
+        "MS41b_at_least_three_multiplications",
+        "A7_relative_tail_bound",
+        "T9_collection_cycle_3M"
+      ]
+    },
+    "Dec01.StableACAndSeparation": {
+      "sha256": "cb19043b8dd90b38e23a8dc863fb7f821a9b086859696e367a9c6c3de18787d2",
+      "declarations": [
+        "T4_S5_noStab_lower_bound",
+        "T4_S5_noStab_upper_bound",
+        "shear_noStab_exact_distance",
+        "I2_S7_cached_conjugations"
+      ]
+    },
+    "Dec01.FiniteQuotientGems": {
+      "sha256": "a9315ca3ae8bda1d57b163d41dfbc74f14ceb5a3538a7bbe7c6cc11f15a825e1",
+      "declarations": [
+        "MS42_all_n_ge_2"
+      ]
+    },
+    "Dec01.TailBoundInstances": {
+      "sha256": "730a9574db86ba15cc7b78c21ee69fcae6c4976138fb80d148f654752d9cc6f4",
+      "declarations": [
+        "ms48_exact_80",
+        "D_M77_eq_87",
+        "route_mult_parity",
+        "R4_exact_distance"
+      ]
+    },
+    "Dec01.MoveIdentities": {
+      "sha256": "05338e21b2507561785010a05cfd64c1105db8a55e5c351e7d853e93c77d6962",
+      "declarations": [
+        "L02_ac08935",
+        "L02_ac00748_iff",
+        "L02_ac08498_iff",
+        "R1_rewrite",
+        "R3_guarded_rewrite",
+        "T5_canonGap_eq",
+        "T5_canonGap_length_le"
+      ]
+    },
+    "Dec01.RalphTemplate41To39": {
+      "sha256": "e5fa915cc0f26526cbdb15d3309dec905b981c9bad89a6fe08b91db178d413a9",
+      "declarations": [
+        "R2_compiled_route_and_saving"
+      ]
+    },
+    "Dec01.ConjDistTheorem": {
+      "sha256": "df2a31a191c4ad338d8202798462608dac414fab2befdca9a1d572fe388e549e",
+      "declarations": [
+        "row0_conj_route_min_length_eq_conjDistWindow"
+      ]
+    },
+    "Dec01.HomomorphicBoundsAndPowers": {
+      "sha256": "16e175f0389f3349f79228a01caecf9730260dcb78c507d93d3b323839ddff8e",
+      "declarations": [
+        "FL13_homomorphic_lower_bound"
+      ]
+    },
+    "Dec01.UniversalAdapters197": {
+      "sha256": "6e6b37afef8891008e82bbf3ea704d16db3127da073bd2944aaeb874035161de",
+      "declarations": [
+        "AS_ADAPT_all_197_verified",
+        "all_4_stateSpecific_shortcuts_nonUniversal"
+      ]
+    },
+    "Dec01.ConstructionFamilies": {
+      "sha256": "638ba7965702b925bbdae48f0026ba3c88d5a204c3abf951c4b87784d82dcf98",
+      "declarations": [
+        "FL15_cf01_route",
+        "FL15_c14_route"
+      ]
+    },
+    "Ext.BSCollinsFL17": {
+      "sha256": "b74ad1b87d763d1d73eef5b25bf04da8442abf2386aa923c65236dd47394f797",
+      "declarations": [
+        "collins_cycBritLen_eq_of_conj"
+      ]
+    },
+    "Ext.MarkedLawsIrreducible": {
+      "sha256": "526299b462033eb10bc4f91db141ef17dc0bc6eeaa0cf954d5e3f6e348d3c737",
+      "declarations": [
+        "exhaustive_short_basis_sound",
+        "eq2_and_eq3_sound"
+      ]
+    },
+    "Ext.MSPlainComposite": {
+      "sha256": "9c6e4d9d669c5380e09feecd370a9a6e61c722c44bb7fe0a86be93b8f55a77f0",
+      "declarations": [
+        "MS10_composite_exact"
+      ]
+    },
+    "Ext.MSLinearStableTower": {
+      "sha256": "04f78e8713a160eb8bbe0fd64a27094e9fb285343a029cfd1677489cc740d392",
+      "declarations": [
+        "baseMS_linear_stable_exact",
+        "standardMS_linear_stable_ge7",
+        "MS_linear_stable_all_n",
+        "baseMS_sac_r8_v1_n7_to_n11"
+      ]
+    },
+    "Ext.StablePowerLogN": {
+      "sha256": "2e20bcdc2bea393ffb292b995a8802a2d4d3c8988a815a1c40a5e3bdc2ec5049",
+      "declarations": [
+        "shear_logN_upper_bound",
+        "shear_exact_theta_logN"
+      ]
+    }
+  }
+}
