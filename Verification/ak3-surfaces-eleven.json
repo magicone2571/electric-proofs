@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-18",
+  "scope": "AK(3) component under each specified move set. c counts vertices and tau counts twisted faces.",
+  "cellular": {
+    "max_v": 11,
+    "fwd_v": true,
+    "inline_disk": true,
+    "stage1_total_states": 144257708,
+    "stage1_min_c": 7,
+    "stage1_min_tau": 2,
+    "stage1_by_c": {
+      "7": 11,
+      "8": 1007,
+      "9": 64809,
+      "10": 3448946,
+      "11": 140742935
+    }
+  },
+  "one_step_boundary": {
+    "ceil_v": 12,
+    "num_shards": 64,
+    "ceil_expanded_tu": 7568437335,
+    "ceil_expanded_vfwd": 1164882394,
+    "ceil_tau_le_1": 0,
+    "ceil_c_le_6": 0,
+    "ceil_min_tau": 2,
+    "unit": "Moves examined. No multi-step closure at twelve vertices."
+  },
+  "extended": {
+    "model": "Planar regions with several boundaries and vertex-free singular circles allowed. Forward lunes and inline disk moves enabled. M1 detachment disabled.",
+    "closures": [
+      {
+        "max_c": 9,
+        "total_states": 96802,
+        "non_cellular_states": 32736,
+        "min_c": 7,
+        "min_tau": 2,
+        "by_c": {
+          "7": 11,
+          "8": 1331,
+          "9": 95460
+        }
+      },
+      {
+        "max_c": 10,
+        "total_states": 7206954,
+        "non_cellular_states": 3710770,
+        "min_c": 7,
+        "min_tau": 2,
+        "by_c": {
+          "7": 11,
+          "8": 1335,
+          "9": 111802,
+          "10": 7093806
+        }
+      },
+      {
+        "max_c": 11,
+        "total_states": 462422086,
+        "non_cellular_states": 295223002,
+        "min_c": 7,
+        "min_tau": 2,
+        "by_c": {
+          "7": 11,
+          "8": 1335,
+          "9": 111827,
+          "10": 7737921,
+          "11": 454570992
+        }
+      }
+    ]
+  }
+}

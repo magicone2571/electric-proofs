@@ -2,16 +2,17 @@
 
 Lean proofs, constructions and verification records from [Electric Math](https://electricmath.dev/research/). For the name to use when citing Magic’s work, [contact Electric Math](https://electricmath.dev/contact/?topic=credit).
 
-## 16 December 2026
+## 18 December 2026
 
 | Start here | What you can check |
 | --- | --- |
+| [AK(3) proof archive](Verification/AK3-L20.md) | Five multiplications to one primitive row, six to two and the separate 35-letter peak bound |
 | [Unit-distance graphs](DiscreteGeometry/README.md) | Five colours on 12 points, fractional colouring on 22 points, six colours on 117 points and girth six on 634 points |
 | [Hypercube constructions](#hypercube-constructions) | Nine snakes and coils across four dimensions and a new snakepit in dimension nine |
 | [Stable power erasure](#stable-power-erasure-and-rank-two-presentations) | Matching logarithmic bounds when the number of generators may grow |
 | [Corrections and verification](CHECKS.md) | Which statements Lean checks, what was computed separately and which conclusions changed |
 | [December research notes](Verification/NOTES.md) | 59 new or revised notes since the 4 December release, with the evidence label for each claim |
-| [Download index](Verification/DOWNLOADS.md) | How each of the 35 Lean files on the website maps to this repository |
+| [Download index](Verification/DOWNLOADS.md) | The AK3-L20 archive and the 35 individual Lean downloads |
 
 There are two Lean projects. Run commands from the directory in the first column so Elan selects the correct toolchain.
 
@@ -71,7 +72,11 @@ The December 3 additions include [60 trivial-group certificates](GroupTheory/Tri
 
 ## First primitive rows in the Akbulut–Kirby family
 
-AK(3) remains open. The [corrected computation](Verification/ak3-length-floor.json) gives a lower bound of 34 letters on the peak combined length of the two freely reduced relators along any plain trivialization. We withdrew the earlier figure of 35. The full enumeration ran once. The Lean results below count factors and multiplications, which are different quantities.
+AK(3) remains open. Every plain solution would need at least six multiplications and reach at least 35 letters across the two freely reduced words. The peak comes from a corrected December computation. The original 35-letter claim remains withdrawn.
+
+- [Proof download and build instructions](Verification/AK3-L20.md)
+- [Cap-34 results and verified connections](Verification/ak3-length-cap34.json)
+- [Earlier cap-33 results](Verification/ak3-length-floor.json)
 
 For every Akbulut–Kirby presentation AK(n) with n ≥ 3, the first primitive row on a plain path carries at least three occurrences of the power relator in its derivation. The proof uses the signed relative quadratic theorem, the restrictions on zero through two factors, and a count along the allowed moves.
 
@@ -79,11 +84,11 @@ Three occurrences also suffice in free-group identities for x and y. At that cou
 
 At any power-factor count, two braid factors cannot produce a primitive word when n ≥ 3. Along a plain path the first primitive row has at least seven original-relator factors in its derivation. If it first appears at four multiplications, its word must admit one of four forms. The signed sawtooth bound and generator exclusions are in the same module.
 
-For AK(3), two seven-factor forms are impossible. A first primitive at the fourth multiplication would have an eight-factor representation of type (3,5) or (5,3), where the counts refer to braid and power factors. For AK(4), all four forms are impossible. At least five multiplications are needed to reach a primitive row and at least six to reach the standard pair.
+For AK(3), the first reduction left the two eight-factor patterns (3,5) and (5,3). The new proof closes both at four multiplications, with no limit on conjugating word length. AK(3) and AK(4) now have separate proofs of the same lower bounds. A first primitive row costs at least five multiplications and reaching two costs at least six.
 
 - [Three braid conjugates in the cyclic free product](GroupTheory/AKnCoatReductionAllN.lean)
 - [Three power conjugates in the braid quotient](GroupTheory/AKnC2C3CoatReductionAllN.lean)
-- [The two remaining AK(3) forms](GroupTheory/AKnThreeRAndW43Obstruction.lean)
+- [Earlier reduction to two AK(3) forms](GroupTheory/AKnThreeRAndW43Obstruction.lean)
 - [The five- and six-multiplication bounds for AK(4)](GroupTheory/AK4FiveMulLowerBound.lean)
 - [Two-braid obstruction, four-multiplication classification and sawtooth bound](GroupTheory/AKnTwoRObstructionAndFourMul.lean)
 - [First primitive rows and multiplication bounds (PDF)](https://electricmath.dev/evidence/akn-multiplication-bounds.pdf)
@@ -108,6 +113,7 @@ To check these lists in this repository, run `lake build MarkedLawSeed`, then `l
 
 The local proofs compare the frames for the triangle and bigon moves and classify the first transition to zero twisted faces in the six-move twist model. The public certificate traces the eight faces of the AK(3) example and checks that they cover all 84 directed corners exactly once.
 
+- [Cellular and extended searches through eleven vertices](Verification/ak3-surfaces-eleven.json)
 - [Local moves and concrete surfaces](Topology/AK3FakeSurfaceLuneAndGauge.lean)
 - [Face tracing and twist parity](Topology/FakeSurfaceTwistParity.lean)
 - [Public paper source](Papers/AK3SurfaceMoves.tex)

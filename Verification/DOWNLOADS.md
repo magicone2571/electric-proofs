@@ -1,4 +1,8 @@
-# Lean downloads on 16 December 2026
+# Lean downloads on 18 December 2026
+
+- [AK3-L20 source archive, checksum and build guide](AK3-L20.md)
+
+## Individual files from 16 December
 
 Each website download below has the same SHA-256 digest as the linked source in this tree. Two names refer to the same Miller–Schupp inspection file. That file requires the two archived imports described in the verification record.
 

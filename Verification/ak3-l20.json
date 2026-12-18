@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-18",
+  "author": "Magic",
+  "scope": "Plain rank two, AK(3). Arbitrarily long conjugators. Only row multiplications contribute to the count.",
+  "lower_bounds": {
+    "first_primitive_row": 5,
+    "both_rows_primitive": 6,
+    "standard_pair": 6
+  },
+  "open": "Existence and sharpness remain open.",
+  "lean": "4.29.1",
+  "original_proof": {
+    "modules": 1009,
+    "strict_compilation": "passed",
+    "fresh_replay": "passed",
+    "reported_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "public_edition": {
+    "archive": "https://electricmath.dev/proofs/ak3-l20-20261218-1048400d27ae.zip",
+    "bytes": 2320278,
+    "sha256": "1048400d27ae60de93a126a85206a1a7f40ca83aa89aa39b7d6a0cd3403ea91c",
+    "lower_bound_modules": 999,
+    "companion_modules": 1,
+    "strict_build": "passed",
+    "kernel_replay_targets": [
+      "Dec01.AK3L20WakeFinal",
+      "Readback",
+      "Dec01.AK3TripleQuotientBarrier"
+    ],
+    "guide": "Open README.md and Readback.lean. The archive includes SHA256SUMS. Shared dependencies are reduced to the public proof ingredients."
+  },
+  "statements": [
+    "Dec01.AK3Finish.Wake.primitiveRow",
+    "Dec01.AK3Finish.Wake.twoRows",
+    "Dec01.AK3Finish.Wake.standard",
+    "AK3Readback.first",
+    "AK3Readback.finish",
+    "AK3Readback.finishCanonical"
+  ],
+  "companion": "Dec01.AK3TripleQuotientBarrier.ac00399_triple_quotient_barrier",
+  "finite_cross_check": {
+    "source": "Independent finite replay of eight symmetry classes. These counts concern ordered vector tuples, not paths.",
+    "ordered": 16071872,
+    "after_edge_colours": 36864,
+    "after_mod_four": 5248,
+    "after_norm": 0
+  }
+}

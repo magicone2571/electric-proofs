@@ -1,4 +1,14 @@
-# Research notes, 5–16 December 2026
+# Research notes, 5–18 December 2026
+
+## AK(3) update · 18 December
+
+- [Lower bounds and Lean download](AK3-L20.md)
+- [Why three quotient tests can miss a non-primitive word](https://electricmath.dev/research/group-theory/ak3-triple-quotient-barrier/)
+- [Peak length](https://electricmath.dev/research/group-theory/ak3-length-floor/)
+- [Cellular and extended surface searches](https://electricmath.dev/research/topology/ak3-eleven-vertex-and-noncellular-surfaces/)
+- [December experiments](https://electricmath.dev/research/computational-methods/ak3-december-search-campaigns/)
+
+## 5–16 December
 
 The site dates include revisions to earlier notes. Status labels apply to individual claims. Each note gives its assumptions, evidence and limits. The repository contains a selection of the proofs.
 

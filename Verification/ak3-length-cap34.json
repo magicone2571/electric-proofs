@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-18",
+  "presentation": "AK(3)",
+  "quantity": "Peak combined length of the two freely reduced relators on a plain path to the standard pair.",
+  "lower_bound": 35,
+  "seed": "Connected to AK(3) with peak combined length 22.",
+  "cap_34": {
+    "cap": 34,
+    "complete": true,
+    "status": "EXACT_CLOSED_SEPARATED",
+    "hit_xy": false,
+    "hit_e3": false,
+    "torus16_core_orbits": 4036630568,
+    "mult_layers": 236,
+    "min_core_len": 13
+  },
+  "method": "Patched December enumeration of cyclic cores up to rotation, inversion and symmetry. A full closure at cap 34 excludes a solution staying within that cap.",
+  "history": "The original claim of 35 was withdrawn. This later run supplies separate evidence. The older cap-33 record remains available.",
+  "connectors": [
+    {
+      "src_id": "ac-00137",
+      "dst_id": "ac-06945",
+      "spec": "ac-r2-v1",
+      "length": 40,
+      "peak_total_length": 21
+    },
+    {
+      "src_id": "ac-00137",
+      "dst_id": "ac-00399",
+      "spec": "ac-r2-v1",
+      "length": 52,
+      "peak_total_length": 21
+    },
+    {
+      "src_id": "ac-06194",
+      "dst_id": "ac-06279",
+      "spec": "ac-r2-v1",
+      "length": 46,
+      "peak_total_length": 19
+    },
+    {
+      "src_id": "ac-06194",
+      "dst_id": "ac-00399",
+      "spec": "ac-r2-v1",
+      "length": 62,
+      "peak_total_length": 22
+    }
+  ],
+  "check": "All four paths replayed between the listed ordered endpoints with the official plain verifier. They transfer the peak bound to the two additional starts. None ends at the standard pair."
+}

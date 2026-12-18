@@ -1,5 +1,13 @@
 # Verification record
 
+## 18 December 2026
+
+The AK(3) archive has its own Lake project. The first primitive row requires at least five multiplications and two primitive rows require at least six. The separate cap-34 enumeration gives a peak of at least 35 letters.
+
+- [AK3-L20 sources, scope and replay instructions](Verification/AK3-L20.md)
+- [Verification and checksum](Verification/ak3-l20.json)
+- [Corrected peak-length evidence](Verification/ak3-length-cap34.json)
+
 ## 16 December 2026
 
 The two projects have separate toolchains. Run each command from the stated directory. The earlier records below describe their original snapshots. For example, the 176-entry theorem still checks the original list. The new witness has its own theorem.
@@ -33,7 +41,7 @@ Follow the [geometry instructions](DiscreteGeometry/README.md) to build the eigh
 
 ### Corrections and scope
 
-- **AK(3).** The [peak-length audit](Verification/ak3-length-floor.json) supports 34 letters. The earlier bound of 35 was withdrawn. The two corrected four-multiplication templates have factor counts (3,4) and (3,5). The full length enumeration has not been independently repeated.
+- **AK(3).** The original cap-33 audit gave a floor of 34. The patched December run above supersedes that floor. The corrected four-multiplication templates have factor counts (3,4) and (3,5).
 - **Folding.** Of the 1,203 improvements in the audit, 272 beat an earlier record and 931 shortened a record already held.
 - **Tilted cell count.** [FL22DyadicChain](GroupTheory/FL22DyadicChain.lean) gives the counterexample at k = −1,026 and the corrected expression. The definition includes a fixed contribution of 128.
 - **Miller–Schupp.** [MsFamilyTheorems](Inspection/MsFamilyTheorems.lean) requires `Ext.MSPlainComposite` and `Ext.MSLinearStableTower`. These archived dependencies are outside the public tree. The [archived check record](Verification/december-family-proof-checks.json) identifies their hashes. [BlockChoice](GroupTheory/BlockChoice.lean) proves an arithmetic implication only.
@@ -144,7 +152,7 @@ The four additional modules cover normal forms in the free product of the cyclic
 
 In `AKnTwoRObstructionAndFourMul`, `rCount_le_two_never_primitive_all_n` allows any number of power factors. The seven-factor bound and the four remaining forms are in `akn_first_primitive_factors_ge_seven_and_m4_classification_all_n`. The generator restrictions and the inequality in the cyclic free product are in `akn_four_mult_generator_exclusions_all_n` and `sawtooth_x_quasimorphism_bound`.
 
-The two reductions for arbitrary conjugating words are `three_R_zn_coat_reduction` and `three_T_c2c3_coat_reduction`. The AK(3) result is `ac00399_four_mult_collapsed_frontier`. Its eight-factor conclusion supplies a canonical representation at exactly four multiplications. For AK(4), see `ak4_first_primitive_min_five_mults` for the factor counts and `ak4_trivialization_min_six_mults` for a full plain reduction. Five table modules in `GroupTheory/Dec01/` contain kernel proofs for the finite cores at n = 3 and 4.
+The two reductions for arbitrary conjugating words are `three_R_zn_coat_reduction` and `three_T_c2c3_coat_reduction`. The AK(3) result is `ac00399_four_mult_collapsed_frontier`. That earlier reduction left two eight-factor patterns. AK3-L20 now excludes both at four multiplications. For AK(4), see `ak4_first_primitive_min_five_mults` for the factor counts and `ak4_trivialization_min_six_mults` for a full plain reduction. Five table modules in `GroupTheory/Dec01/` contain kernel proofs for the finite cores at n = 3 and 4.
 
 Run these commands from the repository root with the pinned toolchain.
 

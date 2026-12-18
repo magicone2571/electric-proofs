@@ -1,0 +1,49 @@
+{
+  "period": "15–17 December 2026",
+  "scope": "Selected completed experiments. No general nonexistence conclusion.",
+  "peiffer": {
+    "seeds": 5,
+    "registers": [
+      4,
+      5,
+      6
+    ],
+    "runs": 15,
+    "per_run_seconds": [
+      120,
+      180
+    ],
+    "stable_solutions": 0
+  },
+  "folding": {
+    "plain_starts": 6,
+    "stable_starts": 6,
+    "beam": 1024,
+    "passes": 5,
+    "max_multiplications": 64,
+    "plain_seconds_per_start": 180,
+    "stable_seconds_per_start": 240,
+    "solutions": 0
+  },
+  "bounded_rank_three": {
+    "multiplications": 5,
+    "prefix_radius": 1,
+    "last_radius": 2,
+    "seam": 0,
+    "word_limit": 128,
+    "prefix_leaves": 41733440,
+    "tuples": 14695565696,
+    "solutions": 0
+  },
+  "lookup": {
+    "method": "Two batches of rank-two changes of basis compared with two existing plain state tables.",
+    "inputs_per_batch": [
+      796012,
+      1197187
+    ],
+    "matches": 0,
+    "errors": 0,
+    "scope": "Distinct within each batch. The same input may occur in both batches."
+  },
+  "exclusions": "Partial six-multiplication work and a timed-out five-multiplication job are excluded."
+}
